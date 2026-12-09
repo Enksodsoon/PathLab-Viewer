@@ -69,20 +69,21 @@ async function expectOk(response: Response): Promise<void> {
   if (!response.ok) await json<never>(response)
 }
 
-async function refreshSession(): Promise<boolean> {
+export async function refreshSession(signal?: AbortSignal): Promise<boolean> {
   const generation = csrfGeneration
   const response = await fetch('/api/v1/auth/session', {
     credentials: 'same-origin',
     cache: 'no-store',
+    signal,
   })
-  if (generation !== csrfGeneration) return false
+  if (signal?.aborted || generation !== csrfGeneration) return false
   try {
     const body = await json<{ csrfToken: string }>(response, generation)
-    if (generation !== csrfGeneration) return false
+    if (signal?.aborted || generation !== csrfGeneration) return false
     storeCsrf(body.csrfToken)
     return true
   } catch (error) {
-    if (generation !== csrfGeneration) return false
+    if (signal?.aborted || generation !== csrfGeneration) return false
     throw error
   }
 }

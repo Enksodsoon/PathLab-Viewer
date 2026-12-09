@@ -2,7 +2,7 @@ import { CheckCircle, Desktop, ShieldCheck } from '@phosphor-icons/react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
 
-import { ApiError, approveDesktopPairing } from '../api'
+import { ApiError, approveDesktopPairing, refreshSession } from '../api'
 import { adminSignInPath } from '../authReturnPath'
 import './DesktopConnectPage.css'
 
@@ -19,9 +19,22 @@ function PairingApproval({ code, signInPath }: { code: string; signInPath: strin
     mounted.current = true
     return () => { mounted.current = false }
   }, [])
-  const [state, setState] = useState<'ready' | 'working' | 'approved' | 'signin' | 'error'>(
-    /^[A-Z2-9]{4}-[A-Z2-9]{4}$/.test(code) ? 'ready' : 'error',
+  const [state, setState] = useState<'checking' | 'session-error' | 'ready' | 'working' | 'approved' | 'signin' | 'error'>(
+    /^[A-Z2-9]{4}-[A-Z2-9]{4}$/.test(code) ? 'checking' : 'error',
   )
+
+  useEffect(() => {
+    if (state !== 'checking') return
+    const controller = new AbortController()
+    const { signal } = controller
+    void refreshSession(signal).then((confirmed) => {
+      if (!signal.aborted) setState(confirmed ? 'ready' : 'session-error')
+    }).catch((caught: unknown) => {
+      if (signal.aborted) return
+      setState(caught instanceof ApiError && caught.status === 401 ? 'signin' : 'session-error')
+    })
+    return () => controller.abort()
+  }, [state])
 
   const approve = async () => {
     setState('working')
@@ -62,22 +75,35 @@ function PairingApproval({ code, signInPath }: { code: string; signInPath: strin
           <span><strong>Forge connected</strong>You can return to the desktop app.</span>
         </div>
         : null}
+      {state === 'checking'
+        ? <div className="desktop-connect-message" role="status">Checking your Viewer session…</div>
+        : null}
       {state === 'signin'
-        ? <div className="desktop-connect-message" role="alert">
-          Sign in to Viewer to return to this verification code.
-          <Link to={signInPath}>Sign in to Viewer</Link>
-        </div>
+        ? <>
+          <p className="desktop-connect-copy" role="status">
+            Sign in to Viewer before approving this device. You’ll return to this verification code after sign-in.
+          </p>
+          <Link className="desktop-connect-approve" to={signInPath}>Sign in to Viewer</Link>
+        </>
+        : null}
+      {state === 'session-error'
+        ? <>
+          <div className="desktop-connect-message" role="alert">Could not check your Viewer session.</div>
+          <button className="desktop-connect-approve" type="button" onClick={() => setState('checking')}>
+            Retry session check
+          </button>
+        </>
         : null}
       {state === 'error'
         ? <div className="desktop-connect-message" role="alert">
           This pairing code is invalid, expired, or already used.
         </div>
         : null}
-      {state !== 'approved'
+      {state === 'ready' || state === 'working'
         ? <button
           className="desktop-connect-approve"
           type="button"
-          disabled={state === 'working' || state === 'error' || !code}
+          disabled={state === 'working'}
           onClick={() => void approve()}
         >
           {state === 'working' ? 'Approving…' : 'Approve this Forge device'}
