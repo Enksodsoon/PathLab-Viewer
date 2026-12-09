@@ -14,6 +14,12 @@ const osdMock = vi.hoisted(() => {
   const handlers = new Map<string, () => void>()
   const viewer = {
     imageLoader: { jobLimit: 12 },
+    getFullyLoaded: vi.fn(() => false),
+    world: {
+      getItemAt: vi.fn(() => ({
+        getTilesToDraw: () => [] as Array<{ tile: { opacity: number } }>,
+      })),
+    },
     viewport: {
       zoomBy: vi.fn(),
       goHome: vi.fn(),
@@ -180,7 +186,9 @@ it('offers a circular dial with cardinal and fine local rotation controls', () =
   expect(osdMock.viewer.viewport.setRotation).toHaveBeenLastCalledWith(0)
 })
 
-it('shows a prioritized poster until the first tile is visible', () => {
+it('keeps the prioritized poster through the first opaque viewport draw', () => {
+  const getTilesToDraw = vi.fn<() => Array<{ tile: { opacity: number } }>>(() => [])
+  osdMock.viewer.world.getItemAt.mockReturnValueOnce({ getTilesToDraw })
   render(
     <OpenSeadragonViewer
       tileSource="/tiles/public-1/slide.dzi"
@@ -194,7 +202,24 @@ it('shows a prioritized poster until the first tile is visible', () => {
   expect(poster).toHaveAttribute('fetchpriority', 'high')
   emitViewerEvent('open')
   expect(poster).toBeVisible()
-  emitViewerEvent('tile-loaded')
+  expect(osdMock.handlers.has('tile-loaded')).toBe(false)
+  emitViewerEvent('update-viewport')
+  expect(poster).toBeVisible()
+
+  osdMock.viewer.getFullyLoaded.mockReturnValueOnce(true)
+  emitViewerEvent('update-viewport')
+  expect(poster).toBeVisible()
+
+  osdMock.viewer.getFullyLoaded.mockReturnValueOnce(true)
+  osdMock.viewer.world.getItemAt.mockReturnValueOnce({ getTilesToDraw })
+  getTilesToDraw.mockReturnValueOnce([{ tile: { opacity: 0.5 } }])
+  emitViewerEvent('update-viewport')
+  expect(poster).toBeVisible()
+
+  osdMock.viewer.getFullyLoaded.mockReturnValueOnce(true)
+  osdMock.viewer.world.getItemAt.mockReturnValueOnce({ getTilesToDraw })
+  getTilesToDraw.mockReturnValueOnce([{ tile: { opacity: 1 } }])
+  emitViewerEvent('update-viewport')
   expect(screen.queryByRole('img', { name: 'Slide preview' })).not.toBeInTheDocument()
 })
 
@@ -377,7 +402,7 @@ it('removes handlers, pending errors, and the viewer during cleanup', () => {
   view.unmount()
   expect(clearInterval).toHaveBeenCalled()
   expect(osdMock.viewer.removeAllHandlers.mock.calls.map(([name]) => name)).toEqual([
-    'open', 'tile-loaded', 'animation-finish', 'open-failed', 'tile-load-failed',
+    'open', 'update-viewport', 'animation-finish', 'open-failed', 'tile-load-failed',
   ])
   expect(osdMock.viewer.destroy).toHaveBeenCalledOnce()
 })

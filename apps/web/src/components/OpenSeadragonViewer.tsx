@@ -85,6 +85,7 @@ export function OpenSeadragonViewer({
   const reconnectAttempt = useRef(0)
   const [mode, setMode] = useState<ViewerLoadingMode>(savedLoadingMode)
   const [posterVisible, setPosterVisible] = useState(Boolean(posterUrl))
+  const posterPending = useRef(Boolean(posterUrl))
   const [connectionStatus, setConnectionStatus] = useState<string | null>(null)
   const [loadingError, setLoadingError] = useState(false)
   const [rotation, setRotation] = useState(0)
@@ -167,7 +168,8 @@ export function OpenSeadragonViewer({
     if (viewerRef.current && openedSourceRef.current !== tileSource) {
       openedSourceRef.current = tileSource
       tileFailures.current = 0
-      setPosterVisible(Boolean(posterUrl))
+      posterPending.current = Boolean(posterUrl)
+      setPosterVisible(posterPending.current)
       setLoadingError(false)
       detachViewerAttachment()
       applyRotation(0)
@@ -320,7 +322,14 @@ export function OpenSeadragonViewer({
         clearLoadingError()
         updateScale()
       }
-      const handleTileLoaded = () => setPosterVisible(false)
+      const handleViewportDraw = () => {
+        if (!posterPending.current || !viewer?.getFullyLoaded()) return
+        // The viewport can still be blank while downloaded tiles wait to draw or blend in.
+        const drawnTiles = viewer.world.getItemAt(0)?.getTilesToDraw()
+        if (!drawnTiles?.length || drawnTiles.some(({ tile }) => (tile.opacity ?? 0) < 1)) return
+        posterPending.current = false
+        setPosterVisible(false)
+      }
       const handleTileLoadFailed = () => {
         windowFailures.current += 1
         if (tileFailures.current >= TILE_FAILURE_LIMIT) return
@@ -328,7 +337,7 @@ export function OpenSeadragonViewer({
         if (tileFailures.current === TILE_FAILURE_LIMIT) reportLoadingError()
       }
       viewer.addHandler('open', handleOpen)
-      viewer.addHandler('tile-loaded', handleTileLoaded)
+      viewer.addHandler('update-viewport', handleViewportDraw)
       viewer.addHandler('animation-finish', updateScale)
       viewer.addHandler('open-failed', () => {
         reportLoadingError()
@@ -382,7 +391,7 @@ export function OpenSeadragonViewer({
       window.removeEventListener('offline', handleOffline)
       window.removeEventListener('online', handleOnline)
       viewer?.removeAllHandlers('open')
-      viewer?.removeAllHandlers('tile-loaded')
+      viewer?.removeAllHandlers('update-viewport')
       viewer?.removeAllHandlers('animation-finish')
       viewer?.removeAllHandlers('open-failed')
       viewer?.removeAllHandlers('tile-load-failed')
