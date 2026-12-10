@@ -81,7 +81,7 @@ def _primary_key_value(row: Mapping[str, Any], primary_keys: Sequence[str]) -> s
 
 
 def _source_engine(source: Path) -> Engine:
-    uri = f"file:{source.as_posix()}?mode=ro&immutable=1"
+    uri = f"{source.as_uri()}?mode=ro&immutable=1"
 
     def connect() -> sqlite3.Connection:
         return sqlite3.connect(

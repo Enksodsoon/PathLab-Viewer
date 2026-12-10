@@ -229,10 +229,11 @@ def test_verified_migration_is_signed_read_only_and_resumable(
     lock_engine.dispose()
 
 
+@pytest.mark.parametrize("filename", ["cutover-source.sqlite3", "cutover %23 # ห้อง.sqlite3"])
 def test_cutover_source_check_is_read_only_and_blocks_classroom_guard(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, filename: str
 ) -> None:
-    source = tmp_path / "cutover-source.sqlite3"
+    source = tmp_path / filename
     _seed_source(source, monkeypatch)
     before = hashlib.sha256(source.read_bytes()).hexdigest()
 
