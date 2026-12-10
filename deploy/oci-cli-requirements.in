@@ -1,4 +1,4 @@
 oci-cli==3.94.1
-cryptography==50.0.2
+cryptography==51.0.1
 pyOpenSSL==26.4.0
 multidict==6.9.1
