@@ -1870,7 +1870,8 @@
 .classroom-question-composer{overflow:auto}
 
 @media (max-width: 640px) {
-  .classroom-shell--teacher .classroom-activity-tray {
+  .classroom-shell--teacher .classroom-activity-tray,
+  .classroom-shell--student .classroom-activity-tray {
     top: auto;
     bottom: 16px;
     max-height: calc(100svh - 240px);

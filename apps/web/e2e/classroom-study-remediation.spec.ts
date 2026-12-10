@@ -267,8 +267,15 @@ test('Classroom full stage, native tray, P and Alt-click anchored questions with
     await page.setViewportSize(size)
     const tray = page.locator('.classroom-activity-tray')
     const summary = tray.locator('summary')
+    const expectSlideSelectorClear = async () => {
+      const selector = (await page.locator('.classroom-slide-trigger').boundingBox())!
+      const activity = (await tray.boundingBox())!
+      expect(selector.y + selector.height).toBeLessThanOrEqual(activity.y)
+    }
+    if (size.width <= 640) await expectSlideSelectorClear()
     await summary.click()
     await expect(tray).not.toHaveAttribute('open')
+    if (size.width <= 640) await expectSlideSelectorClear()
     const width = await page.locator('.classroom-viewer').evaluate((el) => el.getBoundingClientRect().width)
     expect(width).toBeGreaterThan(size.width - 2)
     await page.keyboard.press('p')
