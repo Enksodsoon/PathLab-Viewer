@@ -1876,6 +1876,10 @@
     bottom: 16px;
     max-height: calc(100svh - 240px);
   }
+
+  .classroom-shell--student .classroom-slide-navigator.is-open {
+    z-index: 10;
+  }
 }
 
 @media (max-width: 640px) {

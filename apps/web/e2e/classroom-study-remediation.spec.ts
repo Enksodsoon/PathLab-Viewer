@@ -310,6 +310,51 @@ test('Classroom full stage, native tray, P and Alt-click anchored questions with
   await info.attach('forced-colors-classroom', { body: JSON.stringify({ forcedFocus }), contentType: 'application/json' })
 })
 
+test('mobile learner can switch slides with the activity tray open or closed', async ({ browser, browserName, baseURL }) => {
+  test.skip(browserName !== 'chromium', 'Uses Chromium mobile touch emulation')
+  const second = {
+    ...slide, id: 'slide-two', position: 1, displayName: 'Second synthetic slide',
+    tileSource: '/qa/second.dzi',
+  }
+  const context = await browser.newContext({ baseURL, isMobile: true, hasTouch: true })
+  try {
+    const page = await context.newPage()
+    await tiles(page)
+    await serveSyntheticDzi(page, {
+      path: '/qa/second', width: second.width, height: second.height,
+      landmarks: [{ x: 128, y: 128, color: '#285780' }],
+    })
+    await page.addInitScript(() => {
+      window.EventSource = class { addEventListener() {} close() {} } as unknown as typeof EventSource
+    })
+    await page.route('**/api/**', (route) => route.fulfill({
+      json: new URL(route.request().url()).pathname.endsWith('/sessions/qa-session')
+        ? { ...classroom, slides: [slide, second] } : {},
+    }))
+    for (const size of [{ width: 393, height: 727 }, { width: 640, height: 360 }]) {
+      for (const open of [false, true]) {
+        await test.step(`${size.width}×${size.height}, tray ${open ? 'open' : 'closed'}`, async () => {
+          await page.setViewportSize(size)
+          await page.goto('/classroom/qa-session')
+          const tray = page.locator('.classroom-activity-tray')
+          const trigger = page.locator('.classroom-slide-trigger')
+          await expect(trigger).toContainText(slide.displayName)
+          await expect(tray).toHaveAttribute('open')
+          if (!open) await tray.locator('summary').tap()
+          await trigger.tap()
+          await page.getByRole('button', { name: 'Slide 2 Second synthetic slide', exact: true })
+            .tap({ timeout: 5000 })
+          await expect(trigger).toContainText(second.displayName)
+          await expect(trigger).toHaveAttribute('aria-expanded', 'false')
+          expect(await tray.evaluate((element: HTMLDetailsElement) => element.open)).toBe(open)
+        })
+      }
+    }
+  } finally {
+    await context.close()
+  }
+})
+
 test('Assessment practice survives denied reads and writes without promising persistence', async ({ page }, info) => {
   await denyStorage(page)
   const definition = { title: 'Synthetic practice', settings: {}, items: [{ id: 'one', type: 'multiple-choice', prompt: 'Synthetic practice question', points: '1', required: true, options: [{ id: 'a', label: 'Synthetic answer' }], answerKey: { optionIds: ['a'] } }] }
