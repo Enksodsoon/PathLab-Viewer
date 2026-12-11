@@ -1881,7 +1881,8 @@
     max-height: calc(100svh - 240px);
   }
 
-  .classroom-shell--student .classroom-slide-navigator.is-open {
+  .classroom-shell--student .classroom-slide-navigator.is-open,
+  .classroom-shell--teacher .classroom-slide-navigator.is-open {
     z-index: 10;
   }
 }

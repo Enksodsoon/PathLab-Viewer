@@ -356,6 +356,83 @@ test('mobile learner can switch slides with the activity tray open or closed', a
   }
 })
 
+test('teacher pointer selects the second slide with the activity tray expanded', async ({ browser, browserName, baseURL }) => {
+  test.skip(browserName !== 'chromium', 'Uses Chromium mobile touch emulation')
+  const session = { ...classroom.session, joinCode: 'ABC234DEFG', reviewExpiresAt: '2027-01-01T00:00:00Z' }
+  const second = {
+    ...slide, id: 'slide-two', position: 1, displayName: 'Second synthetic slide',
+    tileSource: '/qa/second.dzi',
+  }
+  const snapshot = {
+    ...classroom, session, slides: [slide, second], participants: [], participantCount: 0,
+    rosterVersion: 1, pendingQuestions: [], activePins: [],
+    controller: { participantId: null, leaseId: null, controlEpoch: 0, expiresAt: null },
+  }
+  for (const viewport of [{ width: 393, height: 727 }, { width: 1440, height: 900 }]) {
+    await test.step(`${viewport.width}×${viewport.height}`, async () => {
+      const mobile = viewport.width === 393
+      const context = await browser.newContext({ baseURL, viewport, isMobile: mobile, hasTouch: mobile })
+      try {
+        const page = await context.newPage()
+        await tiles(page)
+        await serveSyntheticDzi(page, {
+          path: '/qa/second', width: second.width, height: second.height,
+          landmarks: [{ x: 128, y: 128, color: '#285780' }],
+        })
+        await page.addInitScript(() => {
+          window.EventSource = class { addEventListener() {} close() {} } as unknown as typeof EventSource
+        })
+        await page.route('**/api/**', (route) => {
+          const path = new URL(route.request().url()).pathname
+          const body = path === '/api/v1/admin/classroom/sessions' ? { sessions: [session] }
+            : path.endsWith('/sessions/qa-session') ? snapshot
+            : path.endsWith('/participants') ? { items: [], total: 0, nextCursor: null, rosterVersion: 1 }
+            : path.endsWith('/setup/folders') ? { items: [], nextCursor: null }
+            : path.endsWith('/auth/session') ? { csrfToken: 'synthetic-classroom-csrf' } : {}
+          return route.fulfill({ json: body })
+        })
+        await page.goto('/admin/classroom')
+        await page.getByRole('button', { name: 'Resume classroom ABC234DEFG' }).click()
+        const tray = page.locator('.classroom-activity-tray')
+        const trigger = page.locator('.classroom-slide-trigger')
+        const guide = page.getByRole('button', { name: 'Guide students' })
+        await expect(guide).toHaveAttribute('aria-pressed', 'false')
+        await expect(tray).toHaveAttribute('open')
+        await expect(trigger).toContainText(slide.displayName)
+        const picker = page.getByRole('dialog', { name: 'Classroom slide navigator' })
+        await trigger.press('Enter')
+        await expect(picker).toBeVisible()
+        await page.keyboard.press('Escape')
+        await expect(picker).toBeHidden()
+        await expect(trigger).toBeFocused()
+        await expect(trigger).toContainText(slide.displayName)
+        await expect(tray).toHaveAttribute('open')
+        if (mobile) await trigger.tap()
+        else await trigger.click()
+        const option = picker.getByRole('button', { name: 'Slide 2 Second synthetic slide', exact: true })
+        await option.scrollIntoViewIfNeeded()
+        const hit = await option.evaluate((button) => {
+          const rect = button.getBoundingClientRect()
+          const x = rect.left + rect.width / 2
+          const y = rect.top + rect.height / 2
+          const target = document.elementFromPoint(x, y)
+          return { x, y, option: button.contains(target), tray: Boolean(target?.closest('.classroom-activity-tray')) }
+        })
+        expect(hit, 'Teacher slide 2 pointer target').toMatchObject({ option: true, tray: false })
+        const tile = page.waitForResponse(response => response.ok() && new URL(response.url()).pathname.includes('/qa/second_files/'))
+        if (mobile) await page.touchscreen.tap(hit.x, hit.y)
+        else await page.mouse.click(hit.x, hit.y)
+        await expect(trigger).toContainText(second.displayName)
+        await expect(picker).toBeHidden()
+        await expect(tray).toHaveAttribute('open')
+        await tile
+      } finally {
+        await context.close()
+      }
+    })
+  }
+})
+
 test('Classroom picker labels meet contrast margin in light and dark', async ({ page }, info) => {
   const second = {
     ...slide, id: 'slide-two', position: 1, displayName: 'Second synthetic slide',
