@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { AxeBuilder } from '@axe-core/playwright'
 import { serveSyntheticDzi, visibleSyntheticLandmark } from './fixtures/syntheticDzi'
 import { expectForcedColorsFocus } from './fixtures/forcedColors'
 
@@ -352,6 +353,54 @@ test('mobile learner can switch slides with the activity tray open or closed', a
     }
   } finally {
     await context.close()
+  }
+})
+
+test('Classroom picker labels meet contrast margin in light and dark', async ({ page }, info) => {
+  const second = {
+    ...slide, id: 'slide-two', position: 1, displayName: 'Second synthetic slide',
+    tileSource: '/qa/second.dzi',
+  }
+  await tiles(page)
+  await serveSyntheticDzi(page, {
+    path: '/qa/second', width: second.width, height: second.height,
+    landmarks: [{ x: 128, y: 128, color: '#285780' }],
+  })
+  await page.addInitScript(() => {
+    window.EventSource = class { addEventListener() {} close() {} } as unknown as typeof EventSource
+  })
+  await page.route('**/api/**', (route) => route.fulfill({
+    json: new URL(route.request().url()).pathname.endsWith('/sessions/qa-session')
+      ? { ...classroom, slides: [slide, second], presenter: { ...classroom.presenter, slideId: second.id } }
+      : {},
+  }))
+  await page.setViewportSize({ width: 393, height: 727 })
+  for (const colorScheme of ['light', 'dark'] as const) {
+    await test.step(colorScheme, async () => {
+      await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
+      await page.goto('/classroom/qa-session')
+      const tray = page.locator('.classroom-activity-tray')
+      const trigger = page.locator('.classroom-slide-trigger')
+      await expect(trigger).toContainText(second.displayName)
+      await tray.locator('summary').click()
+      await expect(tray).not.toHaveAttribute('open')
+      await trigger.click()
+      const picker = page.getByRole('dialog', { name: 'Classroom slide navigator' })
+      await expect(picker).toBeVisible()
+      await page.evaluate(() => document.fonts.ready)
+      const heading = '.classroom-slide-popover header p'
+      const ordinal = '.classroom-slide-popover button.is-active > span > small'
+      await expect(page.locator(heading)).toHaveText('Teaching set')
+      await expect(page.locator(ordinal)).toHaveText('Slide 2')
+      const colors = { teachingSet: await contrast(page, heading), selectedOrdinal: await contrast(page, ordinal) }
+      const { violations, incomplete } = await new AxeBuilder({ page })
+        .include('.classroom-slide-navigator').withRules(['color-contrast']).analyze()
+      await info.attach(`picker-contrast-${colorScheme}`, {
+        body: JSON.stringify({ colors, violations, incomplete }), contentType: 'application/json',
+      })
+      for (const label of Object.values(colors)) expect(label.ratio).toBeGreaterThanOrEqual(4.7)
+      expect(violations).toEqual([])
+    })
   }
 })
 
