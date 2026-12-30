@@ -7,22 +7,22 @@
     },
     {
       "path": "build.cdx.json",
-      "sha256": "cf09fe910acff7f358da8a4802739db9407118c0a75dc57576c71d17dc51e78c",
+      "sha256": "4a5c226e07ec6c0020771addf8daee1733c9394f7fed65f9c6f845973c0438ee",
       "sizeBytes": 743973
     },
     {
       "path": "build.spdx.json",
-      "sha256": "202bdeb0fdf887fd8a300b27ae3e7171cb2293da11bb6746f6bd7ae8d173afac",
+      "sha256": "bbe2c9b45d9d8c8e9e0cff15ca7afeb202d0ebe4a069e6b9a02df901fe36fb0d",
       "sizeBytes": 601056
     },
     {
       "path": "source.cdx.json",
-      "sha256": "f78d2adeabb5ba27d854d82821bb28ba9b96a2eb1112f28b72b5dcee9f9d2cad",
+      "sha256": "66d1c870ca88c93f3f198feeb6cd412112aff7c28736a9a63cf523dfbc49a4be",
       "sizeBytes": 786527
     },
     {
       "path": "source.spdx.json",
-      "sha256": "690485980ed43b9507c639c7725ba9c0c1c8dee4322dcebe674fca51272a5f73",
+      "sha256": "7b9fb34fea21585a95b5e024a49c879626287975e53c700853d962d45cced939",
       "sizeBytes": 634706
     }
   ],
@@ -41,7 +41,7 @@
     "cyclonedx": "1.6",
     "spdx": "SPDX-2.3"
   },
-  "generatedAt": "2026-10-16T02:05:15Z",
+  "generatedAt": "2026-10-31T07:17:56Z",
   "generator": "scripts/generate_software_inventories.py",
   "inputs": [
     {
@@ -135,10 +135,10 @@
       "sizeBytes": 4815
     },
     {
-      "gitBlob": "06d7398f3cdc0e155dc65d53528f5422d3489626",
+      "gitBlob": "e109de3fe50f7fe7591d914f9a608a7cf1ca1692",
       "path": "docs/supply-chain/runtime-toolchain-requirements.txt",
-      "sha256": "660acd35f08cddb71b8b92b6c2eff883e62aafa9a7c213aeaa809cb58bdbf84d",
-      "sizeBytes": 27183
+      "sha256": "0dc7b5de7f9234985cb6e2c4eee9f9f6bc260491078658a2dcbef8b88b5a75d3",
+      "sizeBytes": 27111
     },
     {
       "gitBlob": "8ced46c926d0853e49414a0804b7817197a589b6",
@@ -1572,6 +1572,6 @@
     "RECORDED_UNREVIEWED:pypi:xsdata@26.2"
   ],
   "schema": "pathlab.software-inventory-manifest/1",
-  "subjectCommit": "b12ae3cc80ab7e5f11c0f8dc2d199554a4d08ff1",
-  "subjectTree": "499d4b332d25e7c3fabedd764d5ea51c94c66425"
+  "subjectCommit": "affa80c806677d7454b97fd999e03908e533f8b2",
+  "subjectTree": "53c99241b34535b111bc758bf08bae6e66b12535"
 }
