@@ -42,11 +42,12 @@ the existing admission boundaries: 118 records remain `BLOCKED` and 468 remain
 
 On 2026-10-16, the pinned Node builder image was updated to 26.11.1-alpine3.23 and its exact digest was synchronized in the manual dependency source. The regenerated inventory is bound to source commit `2c30a30a156b6d5257537024aa14d1e5821ee5e2`; admission remains unchanged.
 
-On 2026-12-30, the learner submission recovery build qualified 334 inputs at
-`9762b4a87028a9804c4a9d2ff608c521bab30be0`, including the CI workflow. The production build
+On 2026-12-30, the learner submission recovery build qualified 335 inputs at
+`677649e6873c7815cd4e2df449778d6e2c08edd7`, including the CI workflow and the new
+full-stack submission test. The production build
 matched all 131 emitted files and the three packaged legal files matched their sources.
-The dependency inventory uses receipt commit `19c44750a82b7e040c6e89eecde9bfda27d6400a`.
-The software inventories use dependency commit `2570b3c2b18d6c6a75eddc7a377265261a937b7a`.
+The dependency inventory uses receipt commit `7ab88e6ac17af3493a66cb11970c8a1d04d3cc23`.
+The software inventories use dependency commit `da5ab4c1eda6cbeb342d9783cbc1829e6601e17e`.
 All 586 dependency records retained their admission decisions and blockers. The same 177
 shipped inputs still block release.
 
@@ -93,13 +94,13 @@ patched tus snapshot and patch digest.
 Regenerate only when network retrieval is intentionally allowed:
 
 ```text
-python scripts/generate_dependency_inventory.py --subject 19c44750a82b7e040c6e89eecde9bfda27d6400a
+python scripts/generate_dependency_inventory.py --subject 7ab88e6ac17af3493a66cb11970c8a1d04d3cc23
 ```
 
 Validate offline on every candidate head:
 
 ```text
-python scripts/validate_dependency_inventory.py --subject 19c44750a82b7e040c6e89eecde9bfda27d6400a
+python scripts/validate_dependency_inventory.py --subject 7ab88e6ac17af3493a66cb11970c8a1d04d3cc23
 python scripts/validate_combine_errors_removal.py
 python -m pytest -q tests/backend/test_dependency_inventory.py tests/backend/test_combine_errors_removal.py
 ```
