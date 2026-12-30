@@ -2,27 +2,27 @@
   "artifacts": [
     {
       "path": "THIRD_PARTY_NOTICES.txt",
-      "sha256": "973eefc08ec1f2ab63532d680bd39d4d4e79f302092afe07647eb21dcc257cba",
+      "sha256": "0c2f7520a8181b19a04b3cf8f4578b9778c497b85c253aec42a274844486449a",
       "sizeBytes": 1465796
     },
     {
       "path": "build.cdx.json",
-      "sha256": "cf09fe910acff7f358da8a4802739db9407118c0a75dc57576c71d17dc51e78c",
+      "sha256": "f98278c77d3944b4351f60dcd41c3fe57c2eb9661df9458582e55cec110e259c",
       "sizeBytes": 743973
     },
     {
       "path": "build.spdx.json",
-      "sha256": "202bdeb0fdf887fd8a300b27ae3e7171cb2293da11bb6746f6bd7ae8d173afac",
+      "sha256": "4ca299f33fb2d8a3fc701969edeb35a23753f6344758e7c1689d6d3252e6c9a7",
       "sizeBytes": 601056
     },
     {
       "path": "source.cdx.json",
-      "sha256": "f78d2adeabb5ba27d854d82821bb28ba9b96a2eb1112f28b72b5dcee9f9d2cad",
+      "sha256": "8d7b6fa1ed1bc898c2b441c6c393c9476eb76af685c2266ced3e166f47d99130",
       "sizeBytes": 786527
     },
     {
       "path": "source.spdx.json",
-      "sha256": "690485980ed43b9507c639c7725ba9c0c1c8dee4322dcebe674fca51272a5f73",
+      "sha256": "f23dda0f709d68fae16bf3a2dba74ea53144d55c9a9eff25ab9e66cb17202c97",
       "sizeBytes": 634706
     }
   ],
@@ -31,7 +31,7 @@
     "assetRecords": 24,
     "buildComponents": 586,
     "currentShippedInputs": 177,
-    "dependencyRecordIdsSha256": "885de49fbe59eaf1ce8cf0d908812c95e346de8676000fe90944ce0104e45789",
+    "dependencyRecordIdsSha256": "79ed6823480405fd9668b002dd79096484a27a7a1e8363a361a2f573f19394e9",
     "dependencyRecords": 586,
     "sourceComponents": 624,
     "toolchainRecordIdsSha256": "5cce6b78b836238e735be6b1b5ba1ebec4ca04bafa21fed01f7e11d33aa585c1",
@@ -41,7 +41,7 @@
     "cyclonedx": "1.6",
     "spdx": "SPDX-2.3"
   },
-  "generatedAt": "2026-10-16T02:05:15Z",
+  "generatedAt": "2026-12-30T11:50:35Z",
   "generator": "scripts/generate_software_inventories.py",
   "inputs": [
     {
@@ -87,10 +87,10 @@
       "sizeBytes": 111420
     },
     {
-      "gitBlob": "7c3994e7a77b03f8bdcd0146d43126d74123a672",
+      "gitBlob": "393b92d2bee46bf013337ede0f1abf11f1104e6a",
       "path": "deploy/oci-cli-requirements.txt",
-      "sha256": "96e3df69822ae6170ee6b8209fb861f8ce0673b6bd4d1cf03fed6733761c28a3",
-      "sizeBytes": 89802
+      "sha256": "f5aa6b7d44b0b9019358b161eb2af78d6c32d450dbf8f070ae75c9574fc7bd4c",
+      "sizeBytes": 96262
     },
     {
       "gitBlob": "60743a580f457375cdd42b0870e1b22c949a55c3",
@@ -117,10 +117,10 @@
       "sizeBytes": 2498
     },
     {
-      "gitBlob": "8f50327890f6dbf232618b530d203cd5c664efe9",
+      "gitBlob": "8807e9eed98cf46ae9394aa1580c8de83008448b",
       "path": "docs/supply-chain/dependency-inventory.json",
-      "sha256": "7edc9d018e5cd40a031ed2e73f8e96e83acb520c345dff99e5232fa0f9839e38",
-      "sizeBytes": 828490
+      "sha256": "ffc58a0145864decc496fbc2c34e7c07cf3a2232b40d65969ff083fdd16bbf01",
+      "sizeBytes": 834266
     },
     {
       "gitBlob": "1e8376b3b0892f411914bdab374712f616e6f020",
@@ -195,9 +195,9 @@
       "sizeBytes": 27
     },
     {
-      "gitBlob": "cd944968097f7c6b4d30eee513968aa84b2551c8",
+      "gitBlob": "bdfdafb1e03cba124f72a9723a844a98d1d6829f",
       "path": "docs/supply-chain/notice-material/archive-notices.json",
-      "sha256": "076cb9fadb1925da33a23251a9df073f2bfbfac5771032beeea771a4d580d7f4",
+      "sha256": "057d2341bb8cfb22bfcdaabc120fdf617773c92ba3b632024ff0c7874c9c04e6",
       "sizeBytes": 148597
     },
     {
@@ -1572,6 +1572,6 @@
     "RECORDED_UNREVIEWED:pypi:xsdata@26.2"
   ],
   "schema": "pathlab.software-inventory-manifest/1",
-  "subjectCommit": "b12ae3cc80ab7e5f11c0f8dc2d199554a4d08ff1",
-  "subjectTree": "499d4b332d25e7c3fabedd764d5ea51c94c66425"
+  "subjectCommit": "7e2e111324d74286760903994c555bfe30ac60f1",
+  "subjectTree": "17a1c9972bc0c36379b7277ec13cd4fad5a5fc7c"
 }

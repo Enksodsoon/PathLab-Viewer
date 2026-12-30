@@ -8,7 +8,7 @@ from pathlib import Path
 from scripts.validate_dependency_inventory import DEFAULT_INVENTORY, validate
 
 ROOT = Path(__file__).resolve().parents[2]
-SUBJECT = "2c30a30a156b6d5257537024aa14d1e5821ee5e2"
+SUBJECT = "0d80fec0e2dc65fc29764e7c52725e4c25077404"
 
 
 def test_inventory_reconciles_every_manifest() -> None:
