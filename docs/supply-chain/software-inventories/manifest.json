@@ -2,38 +2,38 @@
   "artifacts": [
     {
       "path": "THIRD_PARTY_NOTICES.txt",
-      "sha256": "d3c0a74db48e7123022880d69333d3ea3a424a81db79787628990a011945a0da",
-      "sizeBytes": 1462532
+      "sha256": "973eefc08ec1f2ab63532d680bd39d4d4e79f302092afe07647eb21dcc257cba",
+      "sizeBytes": 1465796
     },
     {
       "path": "build.cdx.json",
-      "sha256": "86a65f66f1c1bf8d38e0110a329dbb4ca9be2e8b72f969a3ee7853af140a6092",
-      "sizeBytes": 733369
+      "sha256": "cf09fe910acff7f358da8a4802739db9407118c0a75dc57576c71d17dc51e78c",
+      "sizeBytes": 743973
     },
     {
       "path": "build.spdx.json",
-      "sha256": "005f102021e586ac4b6728898ff8ec5d0cb91f925ea84a0989312b30e92269bd",
-      "sizeBytes": 592872
+      "sha256": "202bdeb0fdf887fd8a300b27ae3e7171cb2293da11bb6746f6bd7ae8d173afac",
+      "sizeBytes": 601056
     },
     {
       "path": "source.cdx.json",
-      "sha256": "fb9ca82d5b92f942315b6f97d2de89c02929749ca6a54cc7411483ebac39c43f",
-      "sizeBytes": 775923
+      "sha256": "f78d2adeabb5ba27d854d82821bb28ba9b96a2eb1112f28b72b5dcee9f9d2cad",
+      "sizeBytes": 786527
     },
     {
       "path": "source.spdx.json",
-      "sha256": "efc2524e76da6d866c4016dc065860472b371e6d1708b71b264160bb8303060c",
-      "sizeBytes": 626522
+      "sha256": "690485980ed43b9507c639c7725ba9c0c1c8dee4322dcebe674fca51272a5f73",
+      "sizeBytes": 634706
     }
   ],
   "coverage": {
-    "assetRecordIdsSha256": "7f883f9fd96259e5f10c472db1b3e885dc8935d193a294c35e3b4379678a6923",
-    "assetRecords": 16,
-    "buildComponents": 578,
+    "assetRecordIdsSha256": "f2969745010df79f53185238e3624b11e9865a8c6a194e4d59bddcfdd420a0da",
+    "assetRecords": 24,
+    "buildComponents": 586,
     "currentShippedInputs": 177,
-    "dependencyRecordIdsSha256": "5c4ff4d13c00c9c0bcb5bda924e0df1d716c910bb73477bd4b0a0747554f9fa9",
+    "dependencyRecordIdsSha256": "885de49fbe59eaf1ce8cf0d908812c95e346de8676000fe90944ce0104e45789",
     "dependencyRecords": 586,
-    "sourceComponents": 616,
+    "sourceComponents": 624,
     "toolchainRecordIdsSha256": "5cce6b78b836238e735be6b1b5ba1ebec4ca04bafa21fed01f7e11d33aa585c1",
     "toolchainRecords": 14
   },
@@ -41,7 +41,7 @@
     "cyclonedx": "1.6",
     "spdx": "SPDX-2.3"
   },
-  "generatedAt": "2026-10-08T05:44:16Z",
+  "generatedAt": "2026-10-16T02:05:15Z",
   "generator": "scripts/generate_software_inventories.py",
   "inputs": [
     {
@@ -69,10 +69,10 @@
       "sizeBytes": 134403
     },
     {
-      "gitBlob": "1c18c189b201552bcf4986a29ab82ae0828f8519",
+      "gitBlob": "64b062748bf792f6cf4a0f330c824df98c0bf875",
       "path": "pyproject.toml",
-      "sha256": "642b9d083f6e46abc813fdee8d5fb158bfa7a43340e25f79bf9caae97ffe26fe",
-      "sizeBytes": 1874
+      "sha256": "4f9dfea671b88ddaaa5d3519fdd2548ccb356e68a21481e54af88aae61abca43",
+      "sizeBytes": 1945
     },
     {
       "gitBlob": "225bc78e696b41389c8e3132753b0372af5cedd5",
@@ -99,9 +99,9 @@
       "sizeBytes": 1538
     },
     {
-      "gitBlob": "4b2d68f698d3485636235c25e64f688c9c7f9dfd",
+      "gitBlob": "6dea7ff4c1e77410b3a7013306dfd802ab1d7f42",
       "path": "deploy/Dockerfile.web",
-      "sha256": "6fe57433f4a19f961845e45324f25f45d7dcdbfa872e16421c52267b4511379b",
+      "sha256": "7ddd84e7a1a2fa54708efc631281e62db9760d98d34e2047feea259df74ba1f6",
       "sizeBytes": 926
     },
     {
@@ -117,9 +117,9 @@
       "sizeBytes": 2498
     },
     {
-      "gitBlob": "1b1d6bbc5a83c9134c3ceadbd836755a2e567ad1",
+      "gitBlob": "8f50327890f6dbf232618b530d203cd5c664efe9",
       "path": "docs/supply-chain/dependency-inventory.json",
-      "sha256": "9b7b477f5e10b358be5b6b793d2a924d3a8605ca6aadcf8d36caec557f601000",
+      "sha256": "7edc9d018e5cd40a031ed2e73f8e96e83acb520c345dff99e5232fa0f9839e38",
       "sizeBytes": 828490
     },
     {
@@ -141,16 +141,16 @@
       "sizeBytes": 27183
     },
     {
-      "gitBlob": "5cf29321d9f52002b80a8a97d617cbcffc95437b",
+      "gitBlob": "8ced46c926d0853e49414a0804b7817197a589b6",
       "path": "docs/supply-chain/ASSET_RIGHTS_LEDGER.json",
-      "sha256": "4d8432ee184c950ea9ccfa734e87f07e55f95c3f1cafae3f8e3423b83cd3c7bd",
-      "sizeBytes": 39897
+      "sha256": "c4021b9aa340e2d364723a5236d6520c4f02a636163df3edc1d955e8c29fb04d",
+      "sizeBytes": 47961
     },
     {
-      "gitBlob": "15db60aa4b9cc31865d5f3f41c7e9778356fddfe",
+      "gitBlob": "b6ec98a893c5309b8d6cd9d6da8e6819d3a3a765",
       "path": "docs/supply-chain/asset-rights-policy.json",
-      "sha256": "8ceb3d5bcd367e82f7d548249c2603aae642724c6e8b7f53299744bd019763a1",
-      "sizeBytes": 22180
+      "sha256": "4eca609f148895515d34d035fb7d49d5801e8b23ea8fb1f0aa0af1ac0c15c614",
+      "sizeBytes": 29680
     },
     {
       "gitBlob": "af30697f5a3e349216d314b321e8b1e77fc0faf9",
@@ -165,16 +165,16 @@
       "sizeBytes": 15900
     },
     {
-      "gitBlob": "82f367bee52397807aee0021758e23068c2c3336",
+      "gitBlob": "66be568883dacd08e4caaf99ade8aa12ebc4e9f9",
       "path": "docs/supply-chain/dependency-manual-inputs.json",
-      "sha256": "a167c6d0aa8552f69e4c48079e71b41329863c3bcba724e7fc6a371c9907f88d",
+      "sha256": "4eb6591f13f8d00120d80a4410d031de8d93b468c0273831d55e96c640f4835b",
       "sizeBytes": 37287
     },
     {
-      "gitBlob": "2462116837508e5b7b318cc2e42b5cb594f88ffe",
+      "gitBlob": "2fd603ffb4a953fffc1093ec9a1445d01d250092",
       "path": "docs/supply-chain/browser-distribution-receipt.json",
-      "sha256": "eb37ac1ca2eed96db78e9e99c7f602de7c57acce8c47a3051ad96754f63ad67d",
-      "sizeBytes": 873277
+      "sha256": "9b5ee801245e5fc5e9d9c1d4e3fe4bfb754f4f84dd04c69487d6bfec1024bb23",
+      "sizeBytes": 876801
     },
     {
       "gitBlob": "6c7192807d6a2acc031d812cf3807ed758eb49d7",
@@ -1572,6 +1572,6 @@
     "RECORDED_UNREVIEWED:pypi:xsdata@26.2"
   ],
   "schema": "pathlab.software-inventory-manifest/1",
-  "subjectCommit": "7ce9f0617a6708893cc4964b4501538dd35d8269",
-  "subjectTree": "651439eb00dc3e631f748aaaa49a1769e03dc18a"
+  "subjectCommit": "b12ae3cc80ab7e5f11c0f8dc2d199554a4d08ff1",
+  "subjectTree": "499d4b332d25e7c3fabedd764d5ea51c94c66425"
 }
