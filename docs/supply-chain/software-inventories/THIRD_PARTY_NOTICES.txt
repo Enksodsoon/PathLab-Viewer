@@ -26133,16 +26133,16 @@ BEGIN NOTICE opentelemetry_api-1.45.0/LICENSE
 
 END NOTICE opentelemetry_api-1.45.0/LICENSE
 
-ID: pypi:pillow@12.3.0
+ID: pypi:pillow@13.0.0
 Name: pillow
-Version: 12.3.0
+Version: 13.0.0
 License: MIT-CMU
 Admission: RECORDED_UNREVIEWED
-Source: https://pypi.org/pypi/pillow/12.3.0/json
+Source: https://pypi.org/pypi/pillow/13.0.0/json
 Blockers: NONE
 Notice files:
-  - pillow-12.3.0.dist-info/licenses/LICENSE sha256:dda12a98c1979cf3d94df1cff45d27a4cb3f04a60c76f76902ac54cac03ec0ce
-BEGIN NOTICE pillow-12.3.0.dist-info/licenses/LICENSE
+  - pillow-13.0.0.dist-info/licenses/LICENSE sha256:dda12a98c1979cf3d94df1cff45d27a4cb3f04a60c76f76902ac54cac03ec0ce
+BEGIN NOTICE pillow-13.0.0.dist-info/licenses/LICENSE
 The Python Imaging Library (PIL) is
 
     Copyright © 1997-2011 by Secret Labs AB
@@ -27718,7 +27718,7 @@ ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-END NOTICE pillow-12.3.0.dist-info/licenses/LICENSE
+END NOTICE pillow-13.0.0.dist-info/licenses/LICENSE
 
 ID: pypi:prompt-toolkit@3.0.43
 Name: prompt-toolkit

@@ -105,7 +105,7 @@ def test_backend_image_smoke_imports_every_production_runtime() -> None:
     dockerfile = Path("deploy/Dockerfile.backend").read_text(encoding="utf-8")
     requirements = Path("deploy/backend-requirements.txt").read_text(encoding="utf-8")
 
-    assert "pillow==12.3.0" in requirements
+    assert "pillow==13.0.0" in requirements
     assert "from PIL import Image" in dockerfile
     assert "import wsi_viewer.main, wsi_viewer.tile_service, wsi_viewer.worker" in dockerfile
 

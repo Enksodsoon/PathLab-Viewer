@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-16T01:57:21.343419Z",
+  "generatedAt": "2026-12-30T11:24:00.600272Z",
   "records": [
     {
       "admission": "BLOCKED",
@@ -15318,33 +15318,33 @@
     {
       "admission": "RECORDED_UNREVIEWED",
       "allLockedSha256": [
-        "78cb2c6865a35ab8ff8b75fd122f6033b92a62c82801110e48ddd6c936a45d91",
-        "d9c7f76c0673154f044e9d78c8655fb4213f6ca31a836df48b40fe5d187717b9"
+        "42d63be3af4f9b951b199b0a9d23365d37ab14687e6d77b74940432c8515c4ca",
+        "8bf295fe459343bc6093c8e5e0df60bfa189e0fcb775a22e2c2488fdeccc6c0d"
       ],
-      "artifact": "https://files.pythonhosted.org/packages/25/27/ac8f99618ffd3dde21db0f4d4b1d2ab00c0880595bfd17df103f7f39fd0c/pillow-12.3.0-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+      "artifact": "https://files.pythonhosted.org/packages/3b/bb/9e30e8ed18c20800ee327a12107d5249ad8dc444867b3adfcc21654e3c71/pillow-13.0.0-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
       "blockers": [],
-      "checksum": "sha256:d9c7f76c0673154f044e9d78c8655fb4213f6ca31a836df48b40fe5d187717b9",
+      "checksum": "sha256:8bf295fe459343bc6093c8e5e0df60bfa189e0fcb775a22e2c2488fdeccc6c0d",
       "checksumVerified": true,
       "distribution": "bundled-runtime",
       "ecosystem": "pypi",
-      "id": "pypi:pillow@12.3.0",
+      "id": "pypi:pillow@13.0.0",
       "license": "MIT-CMU",
       "manifestRefs": [
         "deploy/backend-requirements.txt"
       ],
-      "metadataSha256": "63159d6013cf20f98ff9caeb8b0b210b7f5877975587f4265397ffb0fd8c72a0",
+      "metadataSha256": "e6483bc523d9733e48f8f93fac998afa1db6feab6c3ed63d04bf595d11fed7fe",
       "name": "pillow",
       "noticeFiles": [
         {
-          "path": "pillow-12.3.0.dist-info/licenses/LICENSE",
+          "path": "pillow-13.0.0.dist-info/licenses/LICENSE",
           "sha256": "dda12a98c1979cf3d94df1cff45d27a4cb3f04a60c76f76902ac54cac03ec0ce"
         }
       ],
       "optional": false,
       "purpose": "PathLab API/runtime dependency",
       "role": "runtime-mandatory",
-      "source": "https://pypi.org/pypi/pillow/12.3.0/json",
-      "version": "12.3.0"
+      "source": "https://pypi.org/pypi/pillow/13.0.0/json",
+      "version": "13.0.0"
     },
     {
       "admission": "RECORDED_UNREVIEWED",
@@ -18135,9 +18135,9 @@
       "sha256": "7f30b2cf101d9ee035e65a560af0de2eb87f82a59ddb756c4d0a1faf09bf8436"
     },
     {
-      "gitBlob": "d1e1274bc49e594cad759aac7372c4059452ac38",
+      "gitBlob": "8c5e992d59a8cf6b3a9899c172aad0ae3503ec68",
       "path": "deploy/backend-requirements.txt",
-      "sha256": "717a3606a786dd360619d28a64abbfc0e81bb1dba56a818fd818f4e1382e1694"
+      "sha256": "607c62a17ce0eed06d19cb45602f9c18281bd913a3618f475ab0739967e5b2c3"
     },
     {
       "gitBlob": "7c3994e7a77b03f8bdcd0146d43126d74123a672",
@@ -18160,9 +18160,9 @@
       "sha256": "9d56e8be817e701443642941fd2daf8519828b3c49f9b06148ffe4a4809de960"
     },
     {
-      "gitBlob": "cd944968097f7c6b4d30eee513968aa84b2551c8",
+      "gitBlob": "921f5bd88b8435130dbf2385418780a2a7bf121f",
       "path": "docs/supply-chain/notice-material/archive-notices.json",
-      "sha256": "076cb9fadb1925da33a23251a9df073f2bfbfac5771032beeea771a4d580d7f4"
+      "sha256": "c9615b85af80eb185aae5c8f3cd18cdbe08ab9da5a052f4c0cedb6d2b28f52ba"
     },
     {
       "gitBlob": "48bc6bb4996ac924359e8e28b9ae88970e5ed3fc",
@@ -19150,6 +19150,6 @@
       "sha256": "fff170779a6acbf65abdb405c087f1cee1786691e4a96a4034517e4a504a0cdf"
     }
   ],
-  "subjectCommit": "2c30a30a156b6d5257537024aa14d1e5821ee5e2",
-  "subjectTree": "16b9b63e54eb5124ddbe1f68d3e759b6128d0789"
+  "subjectCommit": "62358cc3391e4d45614fd21f63bb107a17d8ccd8",
+  "subjectTree": "2585dc919e048c45231ee1866649ac104a6bf168"
 }
