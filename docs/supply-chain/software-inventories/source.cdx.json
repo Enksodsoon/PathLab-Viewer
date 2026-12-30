@@ -20889,21 +20889,21 @@
       "version": "2.7.1"
     },
     {
-      "bom-ref": "dependency:pypi:aiohttp@3.14.3",
+      "bom-ref": "dependency:pypi:aiohttp@3.14.4",
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://files.pythonhosted.org/packages/58/d9/22ce5786ac0c1653ae8b6c23bded02c1686d11f0dbb45b31ce128e0df985/aiohttp-3.14.3.tar.gz"
+          "url": "https://files.pythonhosted.org/packages/93/2f/6a91adaa2dc26877d6ed2f54c0370c8910f019db7d77c5c6a194611e93ea/aiohttp-3.14.4.tar.gz"
         },
         {
           "type": "vcs",
-          "url": "https://pypi.org/pypi/aiohttp/3.14.3/json"
+          "url": "https://pypi.org/pypi/aiohttp/3.14.4/json"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "9491196535a88924a60afd5b5f434b5b203b6cc616250878dbdb223a8f7844bc"
+          "content": "831fc5bd39ec2517851e348f613ddb5447a47cf4b71cb09845af7ad7ed45d8f9"
         }
       ],
       "licenses": [
@@ -20915,7 +20915,7 @@
       "properties": [
         {
           "name": "pathlab:id",
-          "value": "pypi:aiohttp@3.14.3"
+          "value": "pypi:aiohttp@3.14.4"
         },
         {
           "name": "pathlab:role",
@@ -20934,9 +20934,9 @@
           "value": "[]"
         }
       ],
-      "purl": "pkg:pypi/aiohttp@3.14.3",
+      "purl": "pkg:pypi/aiohttp@3.14.4",
       "type": "library",
-      "version": "3.14.3"
+      "version": "3.14.4"
     },
     {
       "bom-ref": "dependency:pypi:aiosignal@1.4.0",
@@ -24697,21 +24697,21 @@
       "version": "26.2"
     },
     {
-      "bom-ref": "dependency:pypi:yarl@1.24.5",
+      "bom-ref": "dependency:pypi:yarl@1.25.1",
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://files.pythonhosted.org/packages/31/33/ebe9e3d1f86c7a0b51094c0a146392045ca1631d2664889539dec8088a33/yarl-1.24.5.tar.gz"
+          "url": "https://files.pythonhosted.org/packages/75/16/e8be8e2fb175bbf41a0680381a319f1199fae256588241a2ac8677eafb49/yarl-1.25.1.tar.gz"
         },
         {
           "type": "vcs",
-          "url": "https://pypi.org/pypi/yarl/1.24.5/json"
+          "url": "https://pypi.org/pypi/yarl/1.25.1/json"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "e81b83143bee16329c23db3c1b2d82b29892fcbcb849186d2f6e98a5abe9a57f"
+          "content": "03dd38de09bc213e9a8b29761eec33ee1d5318dac0e49d8af36e4d27830e23a7"
         }
       ],
       "licenses": [
@@ -24723,7 +24723,7 @@
       "properties": [
         {
           "name": "pathlab:id",
-          "value": "pypi:yarl@1.24.5"
+          "value": "pypi:yarl@1.25.1"
         },
         {
           "name": "pathlab:role",
@@ -24742,9 +24742,9 @@
           "value": "[]"
         }
       ],
-      "purl": "pkg:pypi/yarl@1.24.5",
+      "purl": "pkg:pypi/yarl@1.25.1",
       "type": "library",
-      "version": "1.24.5"
+      "version": "1.25.1"
     },
     {
       "bom-ref": "dependency:standards:caliper@1.2",
@@ -28129,7 +28129,7 @@
         "dependency:npm:zip-stream@6.0.1",
         "dependency:platform:oracle-linux@9",
         "dependency:pypi:aiohappyeyeballs@2.7.1",
-        "dependency:pypi:aiohttp@3.14.3",
+        "dependency:pypi:aiohttp@3.14.4",
         "dependency:pypi:aiosignal@1.4.0",
         "dependency:pypi:alembic@1.20.0",
         "dependency:pypi:annotated-doc@0.0.5",
@@ -28205,7 +28205,7 @@
         "dependency:pypi:wcwidth@0.8.2",
         "dependency:pypi:websockets@17.1",
         "dependency:pypi:xsdata@26.2",
-        "dependency:pypi:yarl@1.24.5",
+        "dependency:pypi:yarl@1.25.1",
         "dependency:standards:caliper@1.2",
         "dependency:standards:case@1.1",
         "dependency:standards:clr@2.0-context-2.0.1",
@@ -28278,7 +28278,7 @@
         "asset:asset:repository-file:apps/web/src/assets/auth-login-light-tablet-landscape-v2.png",
         "asset:asset:repository-file:apps/web/src/assets/auth-login-light-tablet-portrait-v2.png"
       ],
-      "ref": "pathlab:source:b12ae3cc80ab7e5f11c0f8dc2d199554a4d08ff1"
+      "ref": "pathlab:source:7e2e111324d74286760903994c555bfe30ac60f1"
     },
     {
       "dependsOn": [],
@@ -30186,7 +30186,7 @@
     },
     {
       "dependsOn": [],
-      "ref": "dependency:pypi:aiohttp@3.14.3"
+      "ref": "dependency:pypi:aiohttp@3.14.4"
     },
     {
       "dependsOn": [],
@@ -30490,7 +30490,7 @@
     },
     {
       "dependsOn": [],
-      "ref": "dependency:pypi:yarl@1.24.5"
+      "ref": "dependency:pypi:yarl@1.25.1"
     },
     {
       "dependsOn": [],
@@ -30779,15 +30779,15 @@
   ],
   "metadata": {
     "component": {
-      "bom-ref": "pathlab:source:b12ae3cc80ab7e5f11c0f8dc2d199554a4d08ff1",
+      "bom-ref": "pathlab:source:7e2e111324d74286760903994c555bfe30ac60f1",
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://github.com/Enksodsoon/PathLab-Viewer/tree/b12ae3cc80ab7e5f11c0f8dc2d199554a4d08ff1"
+          "url": "https://github.com/Enksodsoon/PathLab-Viewer/tree/7e2e111324d74286760903994c555bfe30ac60f1"
         },
         {
           "type": "vcs",
-          "url": "https://github.com/Enksodsoon/PathLab-Viewer/tree/b12ae3cc80ab7e5f11c0f8dc2d199554a4d08ff1"
+          "url": "https://github.com/Enksodsoon/PathLab-Viewer/tree/7e2e111324d74286760903994c555bfe30ac60f1"
         }
       ],
       "licenses": [
@@ -30818,13 +30818,13 @@
           "value": "[]"
         }
       ],
-      "purl": "pkg:github/Enksodsoon/PathLab-Viewer@b12ae3cc80ab7e5f11c0f8dc2d199554a4d08ff1",
+      "purl": "pkg:github/Enksodsoon/PathLab-Viewer@7e2e111324d74286760903994c555bfe30ac60f1",
       "type": "application",
-      "version": "b12ae3cc80ab7e5f11c0f8dc2d199554a4d08ff1"
+      "version": "7e2e111324d74286760903994c555bfe30ac60f1"
     },
-    "timestamp": "2026-10-16T02:05:15Z"
+    "timestamp": "2026-12-30T11:50:35Z"
   },
-  "serialNumber": "urn:uuid:b12ae3cc-80ab-4e5f-a1c0-f8dc2d199554",
+  "serialNumber": "urn:uuid:7e2e1113-24d7-4286-a609-03994c555bfe",
   "specVersion": "1.6",
   "version": 1
 }
