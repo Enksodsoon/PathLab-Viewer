@@ -1,7 +1,7 @@
 {
   "schema": "pathlab.browser-distribution/1",
-  "subjectCommit": "9762b4a87028a9804c4a9d2ff608c521bab30be0",
-  "subjectTree": "1a6f43c061df5cb64058b311fd9082b8efc39866",
+  "subjectCommit": "677649e6873c7815cd4e2df449778d6e2c08edd7",
+  "subjectTree": "1fbc93aeffaee8df6da6371c5104e02d98de0167",
   "sourceScopes": [
     "apps/web",
     "packages",
@@ -90,6 +90,10 @@
     {
       "path": "apps/web/e2e-fullstack/imaging-journey.spec.ts",
       "gitBlob": "a38e0f85f9add0a354cb57c3b2657549609f570b"
+    },
+    {
+      "path": "apps/web/e2e-fullstack/learner-submit-recovery.spec.ts",
+      "gitBlob": "19cf8986f202c7d2407b74bf026ec986a208243d"
     },
     {
       "path": "apps/web/e2e-fullstack/library-lifecycle.spec.ts",
@@ -1356,7 +1360,7 @@
       "gitBlob": "1b87342e938a8cee467b36ba036c6e5c8db11cae"
     }
   ],
-  "sourceInputSetSha256": "d31a2d07a33989c15129b12432256b245b20dbffc4fb28ae4cdabd3bd9d351fa",
+  "sourceInputSetSha256": "eb7f1563affaf6623b64cbca09c5ec91bd4d1afc034df8d5485a379e67b51db7",
   "excludedPackages": [
     {
       "id": "npm:eastasianwidth@0.2.0",
