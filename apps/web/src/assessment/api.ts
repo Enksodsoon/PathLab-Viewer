@@ -694,7 +694,7 @@ function studentMutation(path: string, csrfToken: string, idempotencyKey: string
   })
 }
 
-export async function restoreAssessmentSession(csrfToken: string) {
+export async function restoreAssessmentSession(csrfToken: string, signal?: AbortSignal) {
   return body<{
     serverTime?: string
     kind: 'anonymous' | 'roster'
@@ -710,6 +710,7 @@ export async function restoreAssessmentSession(csrfToken: string) {
       responses: Array<{ itemId: string; revision: number; response: Record<string, unknown> }>
     }
   }>(await fetch('/api/v2/assessment/session', {
+    signal,
     credentials: 'same-origin',
     cache: 'no-store',
     headers: { 'X-CSRF-Token': csrfToken },
@@ -727,6 +728,7 @@ export async function saveAssessmentResponses(
   csrfToken: string,
   idempotencyKey: string,
   responses: Array<{ itemId: string; revision: number; response: Record<string, unknown> }>,
+  signal?: AbortSignal,
 ) {
   return body<{ saved: number }>(await studentMutation(
     `/api/v2/assessment/attempts/${encodeURIComponent(attemptId)}/responses`,
@@ -734,6 +736,7 @@ export async function saveAssessmentResponses(
     idempotencyKey,
     {
       method: 'PATCH',
+      signal,
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ responses }),
     },
@@ -744,6 +747,7 @@ export async function submitAssessmentAttempt(
   attemptId: string,
   csrfToken: string,
   idempotencyKey: string,
+  signal?: AbortSignal,
 ) {
   return body<{
     status: string
@@ -753,17 +757,18 @@ export async function submitAssessmentAttempt(
     `/api/v2/assessment/attempts/${encodeURIComponent(attemptId)}/submit`,
     csrfToken,
     idempotencyKey,
-    { method: 'POST' },
+    { method: 'POST', signal },
   ))
 }
 
-export async function getAssessmentResult(attemptId: string, csrfToken: string) {
+export async function getAssessmentResult(attemptId: string, csrfToken: string, signal?: AbortSignal) {
   return body<{
     status: string
     released: boolean
     score?: { points: string; maximumPoints: string }
     breakdown?: Record<string, string | null>
   }>(await fetch(`/api/v2/assessment/attempts/${encodeURIComponent(attemptId)}/result`, {
+    signal,
     credentials: 'same-origin',
     cache: 'no-store',
     headers: { 'X-CSRF-Token': csrfToken },

@@ -15,6 +15,9 @@ type Result = { status: string; released: boolean; score?: { points: string; max
 const mutationKey = () => globalThis.crypto?.randomUUID?.() ?? `assessment-${Date.now()}-${Math.random()}`
 const sessionKey = (publicId: string) => `pathlab-assessment-session:${publicId}`
 const practiceKey = (publicId: string) => `pathlab-assessment-practice:${publicId}`
+const submissionTimeoutMs = 12_000
+const statusTimeoutMs = 5_000
+const isSubmitted = (status: string) => status === 'submitted' || status === 'auto_submitted'
 function storedSession(publicId: string) {
   try { return sessionStorage.getItem(sessionKey(publicId)) ?? '' } catch { return '' }
 }
@@ -32,6 +35,10 @@ function answered(item: AssessmentItem, responses: ResponseMap) {
 
 export function AssessmentStudentPage() {
   const { publicId = '' } = useParams()
+  return <AssessmentStudentSession key={publicId} publicId={publicId} />
+}
+
+function AssessmentStudentSession({ publicId }: { publicId: string }) {
   const [document, setDocument] = useState<AssessmentDocument | null>(null)
   const [assets, setAssets] = useState<Record<string, string>>({})
   const [mode, setMode] = useState<'practice' | 'formative' | 'quiz'>('practice')
@@ -44,6 +51,8 @@ export function AssessmentStudentPage() {
   const [marked, setMarked] = useState<Set<string>>(new Set())
   const [current, setCurrent] = useState(0)
   const [reviewing, setReviewing] = useState(false)
+  const [submissionState, setSubmissionState] = useState<'idle' | 'pending' | 'retry' | 'unconfirmed'>('idle')
+  const submissionInFlight = useRef(false)
   const [result, setResult] = useState<Result | null>(null)
   const [identifier, setIdentifier] = useState('')
   const [selectedLearner, setSelectedLearner] = useState<AssessmentRosterMatch | null>(null)
@@ -150,10 +159,11 @@ export function AssessmentStudentPage() {
     return () => window.clearInterval(timer)
   }, [duration, mode, startedAt])
 
-  const syncOutbox = useCallback(async () => {
+  const syncOutbox = useCallback(async (signal?: AbortSignal) => {
     if (!attemptId || !csrf || !navigator.onLine) return
     const generation = responseGeneration.current
     const pending = await listAssessmentOutbox(attemptId)
+    signal?.throwIfAborted()
     const latestPending = new Map<string, typeof pending[number]>()
     pending.forEach((entry) => {
       const current = latestPending.get(entry.itemId)
@@ -166,7 +176,7 @@ export function AssessmentStudentPage() {
     for (let index = 0; index < pending.length; index += 10) {
       const batch = pending.slice(index, index + 10)
       try {
-        await saveAssessmentResponses(attemptId, csrf, mutationKey(), batch.map(({ itemId, revision, response }) => ({ itemId, revision, response })))
+        await saveAssessmentResponses(attemptId, csrf, mutationKey(), batch.map(({ itemId, revision, response }) => ({ itemId, revision, response })), signal)
         await removeAssessmentOutbox(batch.map((entry) => entry.id))
       } catch (error) {
         if (!(error instanceof AssessmentHttpError) || error.detail.code !== 'ASSESSMENT_RESPONSE_CONFLICT') throw error
@@ -179,7 +189,10 @@ export function AssessmentStudentPage() {
       }
     }
     const remaining = await listAssessmentOutbox(attemptId)
-    if (navigator.onLine && generation === responseGeneration.current && pendingLocalWrites.current === 0 && remaining.length === 0) setStatus('Saved')
+    signal?.throwIfAborted()
+    const synced = navigator.onLine && generation === responseGeneration.current && pendingLocalWrites.current === 0 && remaining.length === 0
+    if (synced) setStatus('Saved')
+    return synced
   }, [attemptId, csrf])
 
   useEffect(() => {
@@ -279,10 +292,44 @@ export function AssessmentStudentPage() {
       setResult({ status: 'submitted', released: true, score: { points: String(score.points), maximumPoints: String(score.maximumPoints) }, needsGrading: Object.values(score.breakdown).some((value) => value === null) })
       return
     }
-    await syncOutbox()
-    const submitted = await submitAssessmentAttempt(attemptId, csrf, mutationKey())
-    const released = await getAssessmentResult(attemptId, csrf).catch(() => ({ ...submitted, released: false }))
-    setResult({ ...released, needsGrading: submitted.needsGrading })
+    if (!attemptId || !csrf || submissionInFlight.current) return
+    submissionInFlight.current = true
+    setSubmissionState('pending')
+    try {
+      let submitted: Pick<Result, 'status' | 'needsGrading'>
+      try {
+        const signal = AbortSignal.timeout(submissionTimeoutMs)
+        if (!(await syncOutbox(signal))) throw new Error('Answers are still syncing')
+        // The server accepts one final submission per attempt and stores its receipt.
+        // Derive the key from the server's attempt ID so retries also survive reload.
+        submitted = await submitAssessmentAttempt(attemptId, csrf, `final-submit:${attemptId}`, signal)
+      } catch {
+        // A timeout can occur after commit. Give the status read its own deadline.
+        const session = await restoreAssessmentSession(csrf, AbortSignal.timeout(statusTimeoutMs))
+        const attempt = session.attempt
+        if (session.publicId !== publicId || attempt?.id !== attemptId) {
+          setSubmissionState('unconfirmed')
+          return
+        }
+        if (!isSubmitted(attempt.status)) {
+          setSubmissionState(attempt.status === 'active' ? 'retry' : 'unconfirmed')
+          return
+        }
+        submitted = { status: attempt.status }
+      }
+      if (!isSubmitted(submitted.status)) {
+        setSubmissionState('unconfirmed')
+        return
+      }
+      const acknowledged = { ...submitted, released: false }
+      setResult(acknowledged)
+      const released = await getAssessmentResult(attemptId, csrf, AbortSignal.timeout(statusTimeoutMs)).catch(() => acknowledged)
+      setResult({ ...released, needsGrading: submitted.needsGrading })
+    } catch {
+      setSubmissionState('unconfirmed')
+    } finally {
+      submissionInFlight.current = false
+    }
   }
 
   const items = useMemo(() => document ? reachableItems(document, responses) : [], [document, responses])
@@ -305,7 +352,26 @@ export function AssessmentStudentPage() {
     {entering ? <p role="status">Starting assessment…</p> : null}
   </main>
   if (result) return <main className="assessment-result"><CheckCircle aria-hidden="true" /><h1>Assessment submitted</h1>{result.score ? <p className="assessment-result-score">{result.score.points} / {result.score.maximumPoints}</p> : <p>Results will appear after your teacher releases them.</p>}{result.needsGrading ? <p>Some answers are awaiting manual grading.</p> : null}</main>
-  if (reviewing) return <main className="assessment-final-review">{storageWarning ? <p role="alert">{storageWarning}</p> : null}<h1>Review before submitting</h1><ol>{items.filter((item) => item.type !== 'information' && item.type !== 'section-information').map((item, index) => <li key={item.id}><button type="button" onClick={() => { setCurrent(items.indexOf(item)); setReviewing(false) }}>Question {index + 1}: {answered(item, responses) ? 'Answered' : 'Not answered'}{marked.has(item.id) ? ' · Marked' : ''}</button></li>)}</ol><button type="button" onClick={() => setReviewing(false)}>Back</button><button className="assessment-primary" type="button" disabled={!allAnswered} onClick={() => void submit()}>Submit assessment</button></main>
+  if (reviewing) {
+    const pending = submissionState === 'pending'
+    const retry = submissionState === 'retry' || submissionState === 'unconfirmed'
+    return <main className="assessment-final-review">
+      {storageWarning ? <p role="alert">{storageWarning}</p> : null}
+      <h1>Review before submitting</h1>
+      <ol>{items.filter((item) => item.type !== 'information' && item.type !== 'section-information').map((item, index) => <li key={item.id}>
+        <button type="button" disabled={pending} onClick={() => { setCurrent(items.indexOf(item)); setReviewing(false) }}>
+          Question {index + 1}: {answered(item, responses) ? 'Answered' : 'Not answered'}{marked.has(item.id) ? ' · Marked' : ''}
+        </button>
+      </li>)}</ol>
+      {pending ? <p role="status">Submitting assessment…</p> : null}
+      {submissionState === 'retry' ? <p role="alert">The server still shows this attempt as open. Check your connection and retry.</p> : null}
+      {submissionState === 'unconfirmed' ? <p role="alert">We could not confirm your submission. Check your connection and retry, or reload to check its status.</p> : null}
+      <button type="button" disabled={pending} onClick={() => setReviewing(false)}>Back</button>
+      <button className="assessment-primary" type="button" disabled={pending || !allAnswered} onClick={() => void submit()}>
+        {retry ? 'Retry submission' : 'Submit assessment'}
+      </button>
+    </main>
+  }
 
   const item = items[current]
   const value = responseFor(item, responses)

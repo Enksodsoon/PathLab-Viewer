@@ -1,9 +1,9 @@
 import builtins
 import gc
+import os
 import socket
 import threading
 import time
-from pathlib import Path
 
 import uvicorn
 from test_desktop_sync import _client, _pair, _ready_slide
@@ -25,12 +25,14 @@ def test_desktop_content_early_disconnect_closes_source_without_gc(tmp_path, mon
             database.get(Slide, slide.id).source_bytes = target.stat().st_size
             database.commit()
 
+        target_stat = target.stat()
         sources = []
         original_open = builtins.open
 
         def observed_open(path, *args, **kwargs):
             source = original_open(path, *args, **kwargs)
-            if isinstance(path, (str, Path)) and Path(path) == target and args and args[0] == "rb":
+            # FileResponse can pass a path or an already-open descriptor to AnyIO.
+            if source.mode == "rb" and os.path.samestat(os.fstat(source.fileno()), target_stat):
                 sources.append(source)
             return source
 

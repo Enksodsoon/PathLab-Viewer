@@ -48,6 +48,8 @@ vi.mock('../assessment/api', async (importOriginal) => ({
   startAssessmentAttempt: vi.fn(),
   restoreAssessmentSession: vi.fn(),
   getAssessmentResult: vi.fn(),
+  saveAssessmentResponses: vi.fn(),
+  submitAssessmentAttempt: vi.fn(),
 }))
 
 afterEach(cleanup)
@@ -254,3 +256,137 @@ it('admits a formative learner after server acknowledgment when session caching 
     expect(assessmentApi.restoreAssessmentSession).toHaveBeenCalledWith('server-issued-csrf')
   } finally { read.mockRestore(); write.mockRestore() }
 })
+
+it.each(['normal', 'before-delivery', 'after-commit', 'status-unavailable', 'different-attempt',
+  'stalled-submit', 'stalled-outbox', 'stalled-status'] as const)(
+  'recovers a final submission (%s)',
+  async (scenario) => {
+    const publicId = 'submit-' + scenario
+    const attemptId = publicId + '-attempt'
+    const storageKey = 'pathlab-assessment-session:' + publicId
+    const token = 'synthetic-csrf'
+    const manifest: AssessmentDocument = {
+      title: 'Synthetic assessment',
+      settings: {},
+      items: [{ id: 'question', type: 'multiple-choice', prompt: 'Choose', points: '1', required: true,
+        options: [{ id: 'a', label: 'Synthetic answer' }] }],
+    }
+    const attempt = { id: attemptId, ordinal: 1, status: 'active', startedAt: new Date().toISOString(),
+      responses: [{ itemId: 'question', revision: 1, response: { optionId: 'a' } }] }
+    const session = { kind: 'roster' as const, publicId, status: 'open', deviceGeneration: 1, manifest, attempt }
+    const restore = vi.mocked(assessmentApi.restoreAssessmentSession)
+    const submit = vi.mocked(assessmentApi.submitAssessmentAttempt)
+    restore.mockReset()
+    submit.mockReset()
+    vi.mocked(assessmentApi.getAssessmentMetadata).mockResolvedValueOnce({
+      publicId, mode: 'formative', status: 'open', durationSeconds: 3600, closesAt: null, assets: {}, manifest,
+    })
+    restore.mockResolvedValueOnce(session)
+    const admission = { status: 'submitted', needsGrading: false }
+    const stalled = scenario.startsWith('stalled-')
+    const budgets: AbortController[] = []
+    const timeout = stalled ? vi.spyOn(AbortSignal, 'timeout').mockImplementation(() => {
+      const controller = new AbortController()
+      budgets.push(controller)
+      return controller.signal
+    }) : undefined
+    const untilAborted = (signal?: AbortSignal) => new Promise<never>((_, reject) => {
+      signal?.addEventListener('abort', () => reject(signal.reason), { once: true })
+    })
+    const save = vi.mocked(assessmentApi.saveAssessmentResponses)
+    const outbox = vi.mocked(assessmentOutbox.listAssessmentOutbox)
+    let queued = false
+    let finish!: () => void
+    if (scenario === 'stalled-submit' || scenario === 'stalled-status') {
+      submit.mockImplementationOnce((_attempt, _csrf, _key, signal) => untilAborted(signal))
+    } else if (scenario === 'stalled-outbox') {
+      save.mockImplementationOnce((_attempt, _csrf, _key, _responses, signal) => untilAborted(signal))
+      save.mockImplementationOnce(async () => {
+        queued = false
+        return { saved: 1 }
+      })
+      outbox.mockImplementation(async () => queued ? [{
+        id: 'queued', publicId, attemptId, itemId: 'question', revision: 2, response: { optionId: 'a' }, createdAt: Date.now(),
+      }] : [])
+    } else {
+      submit.mockReturnValueOnce(new Promise((resolve, reject) => {
+        finish = () => {
+          if (scenario === 'normal') resolve(admission)
+          else reject(new TypeError('Connection interrupted'))
+        }
+      }))
+    }
+    if (scenario === 'after-commit') restore.mockResolvedValueOnce({ ...session, attempt: { ...attempt, status: 'submitted' } })
+    if (['before-delivery', 'stalled-submit', 'stalled-outbox'].includes(scenario)) restore.mockResolvedValueOnce(session)
+    if (scenario === 'stalled-status') restore.mockImplementationOnce((_csrf, signal) => untilAborted(signal))
+    if (scenario === 'status-unavailable') restore.mockRejectedValueOnce(new TypeError('Connection interrupted'))
+    if (scenario === 'different-attempt') restore.mockResolvedValueOnce({ ...session, attempt: { ...attempt, id: 'other-attempt', status: 'submitted' } })
+    submit.mockResolvedValueOnce(admission)
+    vi.mocked(assessmentApi.getAssessmentResult).mockRejectedValueOnce(
+      new assessmentApi.AssessmentHttpError(404, { code: 'ASSESSMENT_RESULT_NOT_RELEASED' }),
+    )
+    sessionStorage.setItem(storageKey, token)
+    try {
+      const user = userEvent.setup()
+      render(<MemoryRouter initialEntries={['/assessment/' + publicId]}><Routes>
+        <Route path="/assessment/:publicId" element={<AssessmentStudentPage />} />
+      </Routes></MemoryRouter>)
+      const review = await screen.findByRole('button', { name: 'Submit assessment' })
+      queued = scenario === 'stalled-outbox'
+      await user.click(review)
+      await user.click(screen.getByRole('button', { name: 'Submit assessment' }))
+      expect(screen.getByRole('status')).toHaveTextContent('Submitting assessment')
+      expect(screen.getByRole('button', { name: 'Back' })).toBeDisabled()
+      expect(screen.queryByRole('heading', { name: 'Assessment submitted' })).not.toBeInTheDocument()
+      if (stalled) {
+        if (scenario === 'stalled-outbox') {
+          await waitFor(() => expect(save).toHaveBeenCalledTimes(1))
+          expect(submit).not.toHaveBeenCalled()
+        } else {
+          await waitFor(() => expect(submit).toHaveBeenCalledTimes(1))
+        }
+        expect(budgets).toHaveLength(1)
+        await act(async () => budgets[0].abort())
+        if (scenario === 'stalled-status') {
+          await waitFor(() => expect(restore).toHaveBeenCalledTimes(2))
+          expect(budgets).toHaveLength(2)
+          expect(restore.mock.calls[1][1]).toBe(budgets[1].signal)
+          await act(async () => budgets[1].abort())
+        }
+      } else {
+        await act(async () => finish())
+      }
+      if (!['normal', 'after-commit'].includes(scenario)) {
+        const openAttempt = ['before-delivery', 'stalled-submit', 'stalled-outbox'].includes(scenario)
+        expect(await screen.findByRole('alert')).toHaveTextContent(openAttempt ? 'this attempt as open' : 'confirm your submission')
+        expect(screen.queryByRole('heading', { name: 'Assessment submitted' })).not.toBeInTheDocument()
+        await user.click(screen.getByRole('button', { name: 'Back' }))
+        expect(screen.getByRole('radio', { name: 'Synthetic answer' })).toBeChecked()
+        await user.click(screen.getByRole('button', { name: 'Submit assessment' }))
+        await user.click(screen.getByRole('button', { name: 'Retry submission' }))
+        if (scenario === 'stalled-outbox') {
+          expect(save).toHaveBeenCalledTimes(2)
+          expect(save.mock.calls[1][3]).toEqual(save.mock.calls[0][3])
+          expect(submit).toHaveBeenCalledTimes(1)
+        } else {
+          expect(submit).toHaveBeenCalledTimes(2)
+          expect(submit.mock.calls[1].slice(0, 3)).toEqual(submit.mock.calls[0].slice(0, 3))
+        }
+      } else {
+        expect(submit).toHaveBeenCalledTimes(1)
+      }
+      expect(await screen.findByRole('heading', { name: 'Assessment submitted' })).toBeVisible()
+      expect(submit.mock.calls[0].slice(0, 2)).toEqual([attemptId, token])
+      expect(submit.mock.calls[0][2]).toContain(attemptId)
+    } finally {
+      sessionStorage.removeItem(storageKey)
+      timeout?.mockRestore()
+      if (scenario === 'stalled-outbox') {
+        save.mockReset()
+        outbox.mockReset().mockResolvedValue([])
+      }
+      restore.mockReset()
+      submit.mockReset()
+    }
+  },
+)

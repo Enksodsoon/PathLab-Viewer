@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-16T01:57:21.343419Z",
+  "generatedAt": "2026-12-30T12:07:53.199714Z",
   "records": [
     {
       "admission": "BLOCKED",
@@ -12852,7 +12852,7 @@
       "manifestRefs": [
         "deploy/oci-cli-requirements.txt"
       ],
-      "metadataSha256": "eded414070d21ac11a97b69fa129dd7d5d80b9713020a451748efafbe83c773d",
+      "metadataSha256": "b376f42708d788790e4f8efc8031c436b74684f6c192103ec55d20a71970a596",
       "name": "aiohttp",
       "noticeFiles": [
         {
@@ -12918,7 +12918,7 @@
       "manifestRefs": [
         "deploy/backend-requirements.txt"
       ],
-      "metadataSha256": "29405ae8e4531888baad34fb1b144bf35153c35f7e0e61d2c36720de87ac7662",
+      "metadataSha256": "a72690b5b7131f9a18cbf84d9eb61d56a0489575e740b1eae1fca95e6888b81f",
       "name": "alembic",
       "noticeFiles": [
         {
@@ -12949,7 +12949,7 @@
       "manifestRefs": [
         "deploy/backend-requirements.txt"
       ],
-      "metadataSha256": "1aab691a5f37dd292e6d93ab53f7da5d839f56ba605345f017022ec75eb643af",
+      "metadataSha256": "e14bac3465ee27c67a8b6cb27c3bfc628d167ee43851c721b354c73b5f577229",
       "name": "annotated-doc",
       "noticeFiles": [
         {
@@ -12980,7 +12980,7 @@
       "manifestRefs": [
         "deploy/backend-requirements.txt"
       ],
-      "metadataSha256": "a6e8e5b10c8fd2f596bba53e015cd37f6279fb5cec26ce0c5e9968625be4fefa",
+      "metadataSha256": "2028622185de50d6a553740cdcc81b510c9fc68b24891da7d70f51d2ed8125af",
       "name": "annotated-types",
       "noticeFiles": [
         {
@@ -13011,7 +13011,7 @@
       "manifestRefs": [
         "deploy/backend-requirements.txt"
       ],
-      "metadataSha256": "e2ee22fad2fab3e66be503cba9b41945607d3076c9b7aa49b6e2f95ac323efab",
+      "metadataSha256": "dc95013fac0286696273e2152e8ea1eb06b0deb3ed97a078d9d137336866935a",
       "name": "anyio",
       "noticeFiles": [
         {
@@ -13081,7 +13081,7 @@
       "manifestRefs": [
         "deploy/backend-requirements.txt"
       ],
-      "metadataSha256": "0c424e9901f35d1e032f90a8646c2627913a23eb1abbbb9557a7643fc2c92270",
+      "metadataSha256": "e295a8929007adbb96f44e3e085bb393fef3419d19c800d5b854ada4acbfaa58",
       "name": "argon2-cffi-bindings",
       "noticeFiles": [
         {
@@ -13248,7 +13248,7 @@
       "manifestRefs": [
         "deploy/oci-cli-requirements.txt"
       ],
-      "metadataSha256": "b4f404202f5ab43ddecf274a0fe9dfef2c16c9d71ef8f17c8803d6a5cf19e443",
+      "metadataSha256": "61f9ddbf4f764666d3500c802393777fa156bca2e868ed84f7caa788771c0fec",
       "name": "certifi",
       "noticeFiles": [
         {
@@ -13279,7 +13279,7 @@
       "manifestRefs": [
         "deploy/backend-requirements.txt"
       ],
-      "metadataSha256": "c6fe912677e373608eab51e324946005998faeb0fa999e6ddada24676e3556d3",
+      "metadataSha256": "dd1ab0ac7a41dae4e0d50a07c568028664267d38d654ed68907eecc06b251bf2",
       "name": "certifi",
       "noticeFiles": [
         {
@@ -13568,7 +13568,7 @@
       "manifestRefs": [
         "deploy/oci-cli-requirements.txt"
       ],
-      "metadataSha256": "48aa353c049a0fced66177f0a1665966a56de34e370934c4893528f760c415bf",
+      "metadataSha256": "37845efc70bd8312daee14361274447e6516ac3d652b6fcdaaa304d19a9be59e",
       "name": "circuitbreaker",
       "noticeFiles": [
         {
@@ -13599,7 +13599,7 @@
       "manifestRefs": [
         "deploy/oci-cli-requirements.txt"
       ],
-      "metadataSha256": "7460231d6577b1efcbbbd987ad21979770b09c4e377cbac428875ddc81812491",
+      "metadataSha256": "0a49c22ac9896d3df6123d8e03bc054a98fc2e3405e5f89689e6df5486318343",
       "name": "click",
       "noticeFiles": [
         {
@@ -13634,7 +13634,7 @@
       "manifestRefs": [
         "deploy/backend-requirements.txt"
       ],
-      "metadataSha256": "4e36adc9b46f837e10ce801b7a478f9146fefdfb287292b7668fc64b1474e41d",
+      "metadataSha256": "6fc33d0e534d89a788a0965bb5071ca0726a483747589201789b60babd602686",
       "name": "click",
       "noticeFiles": [
         {
@@ -13882,7 +13882,7 @@
         "deploy/backend-requirements.txt",
         "deploy/oci-cli-requirements.txt"
       ],
-      "metadataSha256": "7423990cc0948676ef47a71ea62a476ece4c76245e6bebd1c3a71f03c4ffc0f4",
+      "metadataSha256": "d183522fd231488173d8e4fde6ee7b36524422bc5c3c1faa4620586c572a3850",
       "name": "cryptography",
       "noticeFiles": [
         {
@@ -13921,7 +13921,7 @@
       "manifestRefs": [
         "deploy/backend-requirements.txt"
       ],
-      "metadataSha256": "5c0577a6486dc31491d78c9c121e5990e41955e542d5f786d28e6fbd3ba9a429",
+      "metadataSha256": "16c28a7ca366f817a79d7f4cb3a0785b6303cddb926954ccafd4851407a953f7",
       "name": "fastapi",
       "noticeFiles": [
         {
@@ -14376,7 +14376,7 @@
       "manifestRefs": [
         "deploy/backend-requirements.txt"
       ],
-      "metadataSha256": "293bfab7bf587fcd0825f1bd8eed8e6303285ba14801b15659853827cbe30796",
+      "metadataSha256": "d0094038aa98955687867227cf32fc640f2ea0644a505d7741a1e1b77b751038",
       "name": "httpx",
       "noticeFiles": [
         {
@@ -14407,7 +14407,7 @@
       "manifestRefs": [
         "deploy/oci-cli-requirements.txt"
       ],
-      "metadataSha256": "cf4ff5d748a88fe6e9d75ffbcc19b946d304b334dd10baa21bd90fb5566dfa44",
+      "metadataSha256": "321f6b1e1382ac0107f28eddbfdadb395443c7b4cf43e745d18ff37bd7ba2697",
       "name": "idna",
       "noticeFiles": [
         {
@@ -14438,7 +14438,7 @@
       "manifestRefs": [
         "deploy/backend-requirements.txt"
       ],
-      "metadataSha256": "e7cbd26e23ce60f6cb3a151d2adf3b1b087bb8f10ac2d9d6db70fdccbf3bb041",
+      "metadataSha256": "1a61c436a1034a0825b8f1a16665944abb5b8f26bbddf7eda39a0b47d0f8cc72",
       "name": "idna",
       "noticeFiles": [
         {
@@ -14709,7 +14709,7 @@
       "manifestRefs": [
         "deploy/backend-requirements.txt"
       ],
-      "metadataSha256": "1f03dafdc0bd6c308a1e69aff7caef27f6d7c586eadd34e02229703a8541fe61",
+      "metadataSha256": "a12a19aab0eadb771cd760035d4cbdd0ee9f1eafd93e988d53404f65de770357",
       "name": "lxml",
       "noticeFiles": [
         {
@@ -15062,7 +15062,7 @@
       "manifestRefs": [
         "deploy/oci-cli-requirements.txt"
       ],
-      "metadataSha256": "35dfa27a368babee3240617789a038e8071315872c1dc0d5972988f7c8d947d1",
+      "metadataSha256": "5ddf8f5e70bd85bfd11fb77c4919ce9b8c1811351d3c838b2e63a2b575666762",
       "name": "multidict",
       "noticeFiles": [
         {
@@ -15157,7 +15157,7 @@
       "manifestRefs": [
         "deploy/backend-requirements.txt"
       ],
-      "metadataSha256": "266743e285c53adfd706a3850b9fecd125c8cab8cb0bb6a006f98ce5869e7804",
+      "metadataSha256": "ee5cb69c4f70df9ec0c88178e7c172f375620fc5fb5fe06e495b4b4eb5d23df5",
       "name": "numpy",
       "noticeFiles": [
         {
@@ -15208,7 +15208,7 @@
       "manifestRefs": [
         "deploy/oci-cli-requirements.txt"
       ],
-      "metadataSha256": "28828d2fac1d3672707f6cde362a1a6c229f115ea4d4184744d42149cc4bb394",
+      "metadataSha256": "2b919c3fcf66acf78675cb65ede5599e01404eadd2f4da197fb3c4f09248a26c",
       "name": "oci-cli",
       "noticeFiles": [
         {
@@ -15239,7 +15239,7 @@
       "manifestRefs": [
         "deploy/oci-cli-requirements.txt"
       ],
-      "metadataSha256": "4e7983121245cc9a25a2ce630ecdc716496daaa27d16ee19b328e4bf4fc058c2",
+      "metadataSha256": "5dbc551ea124e8576b2cec4575f82e9ff05c383b3250410675067132b29acd96",
       "name": "oci",
       "noticeFiles": [
         {
@@ -15270,7 +15270,7 @@
       "manifestRefs": [
         "deploy/backend-requirements.txt"
       ],
-      "metadataSha256": "e608207eb6289a9b530845f05792e7d780885720896648660514cc561105f93e",
+      "metadataSha256": "51a3707a32ba448aa716388d7503987db20b926f7fb97e6a45f2858812816757",
       "name": "ome-types",
       "noticeFiles": [
         {
@@ -15301,7 +15301,7 @@
       "manifestRefs": [
         "deploy/backend-requirements.txt"
       ],
-      "metadataSha256": "b123eaf1e55d65e518f96a426b4df91a8d2b6e7184927530ea706b2c16e36a65",
+      "metadataSha256": "cc4b99130b22b2dbeaec8a873accc2ab005582673cf5cba7c9ff8be5d7133d08",
       "name": "opentelemetry-api",
       "noticeFiles": [
         {
@@ -15332,7 +15332,7 @@
       "manifestRefs": [
         "deploy/backend-requirements.txt"
       ],
-      "metadataSha256": "63159d6013cf20f98ff9caeb8b0b210b7f5877975587f4265397ffb0fd8c72a0",
+      "metadataSha256": "4201c3b788d13cf6fcc940c7808f7a72defb632c501f366d0b4f78b69278792e",
       "name": "pillow",
       "noticeFiles": [
         {
@@ -15612,7 +15612,7 @@
       "manifestRefs": [
         "deploy/backend-requirements.txt"
       ],
-      "metadataSha256": "73c5e31cb3c5d454391b3e218a5c7f2d1e693c2cd338e1b63a65cc667a83bfaf",
+      "metadataSha256": "23e83225386df8a09cc051d5ad49e0b198852672ab334b72479cc1fb310ab558",
       "name": "psycopg-binary",
       "noticeFiles": [
         {
@@ -15643,7 +15643,7 @@
       "manifestRefs": [
         "deploy/backend-requirements.txt"
       ],
-      "metadataSha256": "67267f5b63adf658b4d04848e36f70fc4b32ffc31e3bc6ea9086117bce8cc96a",
+      "metadataSha256": "1428d9ee95f403b455d304458577f67e44aeed1b3a14e45eba17bf20af054e98",
       "name": "psycopg",
       "noticeFiles": [
         {
@@ -15675,7 +15675,7 @@
         "deploy/backend-requirements.txt",
         "deploy/oci-cli-requirements.txt"
       ],
-      "metadataSha256": "5eb63b17852f6bec41e2ea542377ae6ad61185467916bf9947eb24f86c0fd132",
+      "metadataSha256": "13939b01403db93c94e8f9c5b0e3441c9cdccb4304e43ec6820031f7da71a793",
       "name": "pycparser",
       "noticeFiles": [
         {
@@ -15824,7 +15824,7 @@
       "manifestRefs": [
         "deploy/backend-requirements.txt"
       ],
-      "metadataSha256": "6cbd39a49f9c7e2dfc8b96f6955d9b9b275ba6f36cacab0e9a863937e99fd8ac",
+      "metadataSha256": "a306f283c3d470bb8ccfcf8d10a7c8ee0216d4caa7ae7e076afef092585fe4d5",
       "name": "pydantic-core",
       "noticeFiles": [
         {
@@ -15886,7 +15886,7 @@
       "manifestRefs": [
         "deploy/backend-requirements.txt"
       ],
-      "metadataSha256": "ee8d7b120e2fe3936f379f69e2cee481d0122c1a0df4bcfbf3220e3b01add065",
+      "metadataSha256": "bc6da8f3bd1fcad15354918fc16fcba7b15a83f2977a8f6f1e45d5b096ddc8d0",
       "name": "pydantic-settings",
       "noticeFiles": [
         {
@@ -15917,7 +15917,7 @@
       "manifestRefs": [
         "deploy/backend-requirements.txt"
       ],
-      "metadataSha256": "20a994795e3341324a7da30ae19b815669c2bf1722c5077089cfdc379215009d",
+      "metadataSha256": "497e4172f6ca244c9b69c203c903f9ce81ad5a04ddaf0751f35b3048637b1511",
       "name": "pydantic",
       "noticeFiles": [
         {
@@ -15979,7 +15979,7 @@
       "manifestRefs": [
         "deploy/oci-cli-requirements.txt"
       ],
-      "metadataSha256": "065319346d47c6d9f401e228d17b5fb82d6bc695ad18154286da3912d6122981",
+      "metadataSha256": "87b9368ccaaf1b1d535b3661e1d75a3d1905720ee9307f8f039a829605e81047",
       "name": "pyopenssl",
       "noticeFiles": [
         {
@@ -16010,7 +16010,7 @@
       "manifestRefs": [
         "deploy/oci-cli-requirements.txt"
       ],
-      "metadataSha256": "65747bc111eb972ae6f477f211253f21e25738cb7d894ddb80ddd65f620b58a7",
+      "metadataSha256": "7938916002e8d70c9d32cbaf43c467d163af3aadd8c3b358bda5babd1f7836ee",
       "name": "python-dateutil",
       "noticeFiles": [
         {
@@ -16041,7 +16041,7 @@
       "manifestRefs": [
         "deploy/backend-requirements.txt"
       ],
-      "metadataSha256": "89701376846132aefd76202d07dad6e84febe4a426a12973004e13018af15c41",
+      "metadataSha256": "9867a85ff5acd5981a3edfd70612e26f7511159d38a07e542c13e7d7b68087ab",
       "name": "python-dotenv",
       "noticeFiles": [
         {
@@ -16111,7 +16111,7 @@
       "manifestRefs": [
         "deploy/oci-cli-requirements.txt"
       ],
-      "metadataSha256": "3fef51c6c75706dbb2b515e1712c33ad9b2b3997ed0e9ab6ac82e2b0fd52e6ae",
+      "metadataSha256": "fac5f568118225d07606f93ac790d02d415f5d1a024c928a5f0b6f8b3faa0e70",
       "name": "python-pkcs11",
       "noticeFiles": [
         {
@@ -16142,7 +16142,7 @@
       "manifestRefs": [
         "deploy/oci-cli-requirements.txt"
       ],
-      "metadataSha256": "50875e81210813aa393dec068c1e37b8fefd900e67f3cd8f8d7173a85ac82437",
+      "metadataSha256": "3c7edd978cfe8f413acc18c30386a1396c2eebfbb31755dee83111278d74b1be",
       "name": "pytz",
       "noticeFiles": [
         {
@@ -16254,7 +16254,7 @@
       "manifestRefs": [
         "deploy/oci-cli-requirements.txt"
       ],
-      "metadataSha256": "b0c0c215b80dbd5afc17cf6962b43a64c8234b468fb7185c56fa4174f0b1c648",
+      "metadataSha256": "9892adc947bdb92026942f7fb006914c06e5a1a020b764cc9722037bf61b3ad6",
       "name": "pyyaml",
       "noticeFiles": [
         {
@@ -16356,7 +16356,7 @@
       "manifestRefs": [
         "deploy/backend-requirements.txt"
       ],
-      "metadataSha256": "c3f35597bc2f08cc990c2a5fe57bef6687b3a3d7c61d8b0ba4cc067777eb1def",
+      "metadataSha256": "b64458b2c33352f24741eb4a972c9d5578b199fd7d376ada2acf2638899cd33a",
       "name": "pyyaml",
       "noticeFiles": [
         {
@@ -16387,7 +16387,7 @@
       "manifestRefs": [
         "deploy/oci-cli-requirements.txt"
       ],
-      "metadataSha256": "ec6fb3ae8cd5054d89efca6fce7d2e88f58c8b61236bee0bac429fcb79de38fe",
+      "metadataSha256": "1c509b89f744e798fb7c60d3c5236e293a397cc582cd8e2aed1a443ad1dc2e5c",
       "name": "setuptools",
       "noticeFiles": [
         {
@@ -16509,7 +16509,7 @@
       "manifestRefs": [
         "deploy/backend-requirements.txt"
       ],
-      "metadataSha256": "7bf924c52d1ee2f718d7c750c92065b31376db61a75a49f934391fb695d07f1d",
+      "metadataSha256": "b728af4007649e1b04250378af5e35115cfb138a12c338c2fe33ee8b327d5843",
       "name": "sqlalchemy",
       "noticeFiles": [
         {
@@ -16548,7 +16548,7 @@
       "manifestRefs": [
         "deploy/backend-requirements.txt"
       ],
-      "metadataSha256": "0528a21dcf5ccfb3e12a9972f051a950ec41fecd58f8136c795f089c3610b533",
+      "metadataSha256": "abac4f87fff318c2c66ae3921d4791ace74f7d2d07d0d2c926218433e465560b",
       "name": "starlette",
       "noticeFiles": [
         {
@@ -16610,7 +16610,7 @@
       "manifestRefs": [
         "deploy/backend-requirements.txt"
       ],
-      "metadataSha256": "28b982b2a514e00bcf10ce9a5a4c3e0eea656c65ecef2880d83ce91e60f49552",
+      "metadataSha256": "f6171a0be9d8c4047844ba69692c01cef514354169eae903655bac89dbc54c89",
       "name": "tifffile",
       "noticeFiles": [
         {
@@ -16673,7 +16673,7 @@
       "manifestRefs": [
         "deploy/backend-requirements.txt"
       ],
-      "metadataSha256": "0605416f2f37f2df04e45360cf5ce4ca5eeca6d414bb6ddb1ec5a9893c62ac30",
+      "metadataSha256": "b37c398e1a0a3a97af35dcfb754e0e1f725f56d5f391d029ab90d3969d0e9583",
       "name": "typing-inspection",
       "noticeFiles": [
         {
@@ -16704,7 +16704,7 @@
       "manifestRefs": [
         "deploy/oci-cli-requirements.txt"
       ],
-      "metadataSha256": "7150f382a49194486ba23c0af18a9eada655a2c16f7444bb98f1ff815160ac8a",
+      "metadataSha256": "09e4769272b45f018103a9ad940932650089144456b4e1481299efc03e5c7f46",
       "name": "tzdata",
       "noticeFiles": [
         {
@@ -16739,7 +16739,7 @@
       "manifestRefs": [
         "deploy/oci-cli-requirements.txt"
       ],
-      "metadataSha256": "5315e7401db3cacccd0c2ce5daf81f752a9cc3614b18c37f2b79930b7159ce2f",
+      "metadataSha256": "df90a6027d35b748da8d0f80f0550f0d6e6e221616f5c36530ac46ba7313ea18",
       "name": "urllib3",
       "noticeFiles": [
         {
@@ -16770,7 +16770,7 @@
       "manifestRefs": [
         "deploy/backend-requirements.txt"
       ],
-      "metadataSha256": "65378bebfff63d5a58ba9b6ff6ff1ae5047721da28e27802e2aafa19fece8444",
+      "metadataSha256": "36bbe8e0be0fbc4b41f5a7a559e725ea1608e55bdbf9cb4c9a622a2caa9dedc5",
       "name": "uvicorn",
       "noticeFiles": [
         {
@@ -16860,7 +16860,7 @@
       "manifestRefs": [
         "deploy/backend-requirements.txt"
       ],
-      "metadataSha256": "32406ae3cbefbdc83a9b713ba9a4cee587513f1919e1a0e3bb42e0ae6986caae",
+      "metadataSha256": "08a6144cbc07ec89d60ab549870a35c0eb13ea42c2e37261a3fe2ce06e8134c2",
       "name": "uvloop",
       "noticeFiles": [
         {
@@ -16969,7 +16969,7 @@
       "manifestRefs": [
         "deploy/oci-cli-requirements.txt"
       ],
-      "metadataSha256": "2178141e27b6ff27ee91046f0e0017c6fae25e962bfc15e67f9a544a21343476",
+      "metadataSha256": "702e4e8b7f36ce8efb02893fb713691632e192016f38b3fa623bef2e1e1d8380",
       "name": "wcwidth",
       "noticeFiles": [
         {
@@ -17146,7 +17146,7 @@
       "manifestRefs": [
         "deploy/backend-requirements.txt"
       ],
-      "metadataSha256": "3c16e9e20457f40258fea6c470378e16ca31502f416fa4f481f1d3def5bd3073",
+      "metadataSha256": "0fd53793b15f1fdf9a9e90a4c5199bf8a0adde13f728743d9d543b7e2fd0d223",
       "name": "websockets",
       "noticeFiles": [
         {
@@ -17177,7 +17177,7 @@
       "manifestRefs": [
         "deploy/backend-requirements.txt"
       ],
-      "metadataSha256": "16333f9d9326dede99dfcfbf559ed6378c8a1001f2ab4f475beb966546cf37ec",
+      "metadataSha256": "d5d55ce4934131570ed5ee61b232d19c5906296bacc64f410b38966f934135c2",
       "name": "xsdata",
       "noticeFiles": [
         {
@@ -18150,9 +18150,9 @@
       "sha256": "4eb6591f13f8d00120d80a4410d031de8d93b468c0273831d55e96c640f4835b"
     },
     {
-      "gitBlob": "2fd603ffb4a953fffc1093ec9a1445d01d250092",
+      "gitBlob": "14118bbab2f057c08bea93f35086f42b6898a003",
       "path": "docs/supply-chain/browser-distribution-receipt.json",
-      "sha256": "9b5ee801245e5fc5e9d9c1d4e3fe4bfb754f4f84dd04c69487d6bfec1024bb23"
+      "sha256": "775fac049ed373b5e0f1e49990910dda460e9bb709359675ab254164257d6ecb"
     },
     {
       "gitBlob": "48c7d96c66b37763ebe2d06c96053e2e85f2722c",
@@ -19150,6 +19150,6 @@
       "sha256": "fff170779a6acbf65abdb405c087f1cee1786691e4a96a4034517e4a504a0cdf"
     }
   ],
-  "subjectCommit": "2c30a30a156b6d5257537024aa14d1e5821ee5e2",
-  "subjectTree": "16b9b63e54eb5124ddbe1f68d3e759b6128d0789"
+  "subjectCommit": "7ab88e6ac17af3493a66cb11970c8a1d04d3cc23",
+  "subjectTree": "538c253527bf9139446ac3518f7c0995b34b56ab"
 }
