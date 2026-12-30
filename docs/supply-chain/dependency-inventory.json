@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T11:26:56.297689Z",
+  "generatedAt": "2026-12-30T12:07:53.199714Z",
   "records": [
     {
       "admission": "BLOCKED",
@@ -18150,9 +18150,9 @@
       "sha256": "4eb6591f13f8d00120d80a4410d031de8d93b468c0273831d55e96c640f4835b"
     },
     {
-      "gitBlob": "1dc7e477c70632bc1a4dbbd430b480fc75d19da9",
+      "gitBlob": "14118bbab2f057c08bea93f35086f42b6898a003",
       "path": "docs/supply-chain/browser-distribution-receipt.json",
-      "sha256": "143728b45668710bdc7eed6868894f5c814d35637ebb69464f12da0f6877b14b"
+      "sha256": "775fac049ed373b5e0f1e49990910dda460e9bb709359675ab254164257d6ecb"
     },
     {
       "gitBlob": "48c7d96c66b37763ebe2d06c96053e2e85f2722c",
@@ -19150,6 +19150,6 @@
       "sha256": "fff170779a6acbf65abdb405c087f1cee1786691e4a96a4034517e4a504a0cdf"
     }
   ],
-  "subjectCommit": "19c44750a82b7e040c6e89eecde9bfda27d6400a",
-  "subjectTree": "f0c88b936e15b1fd5b45be68b12642b0a68c768a"
+  "subjectCommit": "7ab88e6ac17af3493a66cb11970c8a1d04d3cc23",
+  "subjectTree": "538c253527bf9139446ac3518f7c0995b34b56ab"
 }
