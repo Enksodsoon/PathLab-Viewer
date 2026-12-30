@@ -497,16 +497,35 @@ def test_desktop_pairing_is_short_lived_one_time_and_revocable(tmp_path: Path) -
                 "persistedSha256": True,
             }
         ]
-        credential_status = client.get("/api/v1/desktop/credential", headers=authorization)
-        assert credential_status.status_code == 200
-        status_body = credential_status.json()
-        assert status_body["organizationId"] == DEFAULT_ORGANIZATION_ID
+        status = client.get("/api/v1/desktop/credential", headers=authorization)
+        assert status.status_code == 200
+        identity = status.json()
         with session_factory(client.app.state.settings)() as database:
-            stored = database.scalar(select(DesktopCredential))
-            assert stored is not None
-            assert status_body["userId"] == stored.user_id
-            assert status_body["credentialId"] == stored.id
-        assert "accessToken" not in status_body
+            owner_id = database.scalar(select(User.id).where(User.username == "admin"))
+            assert owner_id is not None
+            verifier = hashlib.sha256(credential["accessToken"].encode()).hexdigest()
+            assert database.get(DesktopCredential, verifier) is not None
+
+        public_id = identity["credentialId"]
+        assert isinstance(public_id, str) and public_id.strip()
+        assert identity == {
+            "organizationId": DEFAULT_ORGANIZATION_ID,
+            "userId": owner_id,
+            "credentialId": public_id,
+            "deviceName": "PathLab Forge test device",
+            "scopes": credential["scopes"],
+            "expiresAt": credential["expiresAt"],
+            "revoked": False,
+        }
+        assert credential["accessToken"] not in status.text
+        assert verifier not in status.text
+        assert client.get("/api/v1/desktop/credential", headers=authorization).json() == identity
+
+        other_authorization = _desktop_authorization(client)
+        other = client.get("/api/v1/desktop/credential", headers=other_authorization)
+        assert other.status_code == 200
+        assert other.json()["userId"] == owner_id
+        assert other.json()["credentialId"] != public_id
         assert (
             client.post("/api/v1/desktop/credential/revoke", headers=authorization).status_code
             == 204
