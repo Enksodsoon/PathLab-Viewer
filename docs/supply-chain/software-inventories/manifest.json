@@ -7,22 +7,22 @@
     },
     {
       "path": "build.cdx.json",
-      "sha256": "cf09fe910acff7f358da8a4802739db9407118c0a75dc57576c71d17dc51e78c",
+      "sha256": "77aec14c9aad1289a97bb9a1d5257cf98b6fd5bdb99d7768ba54bfe830af9a27",
       "sizeBytes": 743973
     },
     {
       "path": "build.spdx.json",
-      "sha256": "202bdeb0fdf887fd8a300b27ae3e7171cb2293da11bb6746f6bd7ae8d173afac",
+      "sha256": "ea63c99f53950718f131b21079ca727b84e8b84c6affc5f658bf716a9762e238",
       "sizeBytes": 601056
     },
     {
       "path": "source.cdx.json",
-      "sha256": "f78d2adeabb5ba27d854d82821bb28ba9b96a2eb1112f28b72b5dcee9f9d2cad",
+      "sha256": "f0c4d7a6ee0452ba61e31fa2c3fa3c03c160e17069d50191382f1b59ed55f54d",
       "sizeBytes": 786527
     },
     {
       "path": "source.spdx.json",
-      "sha256": "690485980ed43b9507c639c7725ba9c0c1c8dee4322dcebe674fca51272a5f73",
+      "sha256": "6ba16f0e3cd5315d0c72af0703fe3d2eef11808a0137f4f75250991c51e0b5f9",
       "sizeBytes": 634706
     }
   ],
@@ -41,7 +41,7 @@
     "cyclonedx": "1.6",
     "spdx": "SPDX-2.3"
   },
-  "generatedAt": "2026-10-16T02:05:15Z",
+  "generatedAt": "2026-12-30T11:28:05Z",
   "generator": "scripts/generate_software_inventories.py",
   "inputs": [
     {
@@ -117,9 +117,9 @@
       "sizeBytes": 2498
     },
     {
-      "gitBlob": "8f50327890f6dbf232618b530d203cd5c664efe9",
+      "gitBlob": "c8cced446cb3399ebb5843219cd0dde2adebd7ac",
       "path": "docs/supply-chain/dependency-inventory.json",
-      "sha256": "7edc9d018e5cd40a031ed2e73f8e96e83acb520c345dff99e5232fa0f9839e38",
+      "sha256": "9cb8ed42534908f91be9f4d34023c2e3150fdb30139d9342ad12bb4ab56539d5",
       "sizeBytes": 828490
     },
     {
@@ -171,10 +171,10 @@
       "sizeBytes": 37287
     },
     {
-      "gitBlob": "2fd603ffb4a953fffc1093ec9a1445d01d250092",
+      "gitBlob": "1dc7e477c70632bc1a4dbbd430b480fc75d19da9",
       "path": "docs/supply-chain/browser-distribution-receipt.json",
-      "sha256": "9b5ee801245e5fc5e9d9c1d4e3fe4bfb754f4f84dd04c69487d6bfec1024bb23",
-      "sizeBytes": 876801
+      "sha256": "143728b45668710bdc7eed6868894f5c814d35637ebb69464f12da0f6877b14b",
+      "sizeBytes": 936293
     },
     {
       "gitBlob": "6c7192807d6a2acc031d812cf3807ed758eb49d7",
@@ -1572,6 +1572,6 @@
     "RECORDED_UNREVIEWED:pypi:xsdata@26.2"
   ],
   "schema": "pathlab.software-inventory-manifest/1",
-  "subjectCommit": "b12ae3cc80ab7e5f11c0f8dc2d199554a4d08ff1",
-  "subjectTree": "499d4b332d25e7c3fabedd764d5ea51c94c66425"
+  "subjectCommit": "2570b3c2b18d6c6a75eddc7a377265261a937b7a",
+  "subjectTree": "e8ff7ecc0e481cad283631dec495bf95e7a4519f"
 }

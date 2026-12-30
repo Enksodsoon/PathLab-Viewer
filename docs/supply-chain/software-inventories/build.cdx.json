@@ -26773,7 +26773,7 @@
         "asset:asset:repository-file:apps/web/src/assets/auth-login-light-tablet-landscape-v2.png",
         "asset:asset:repository-file:apps/web/src/assets/auth-login-light-tablet-portrait-v2.png"
       ],
-      "ref": "pathlab:build:b12ae3cc80ab7e5f11c0f8dc2d199554a4d08ff1"
+      "ref": "pathlab:build:2570b3c2b18d6c6a75eddc7a377265261a937b7a"
     },
     {
       "dependsOn": [],
@@ -29122,15 +29122,15 @@
   ],
   "metadata": {
     "component": {
-      "bom-ref": "pathlab:build:b12ae3cc80ab7e5f11c0f8dc2d199554a4d08ff1",
+      "bom-ref": "pathlab:build:2570b3c2b18d6c6a75eddc7a377265261a937b7a",
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://github.com/Enksodsoon/PathLab-Viewer/tree/b12ae3cc80ab7e5f11c0f8dc2d199554a4d08ff1"
+          "url": "https://github.com/Enksodsoon/PathLab-Viewer/tree/2570b3c2b18d6c6a75eddc7a377265261a937b7a"
         },
         {
           "type": "vcs",
-          "url": "https://github.com/Enksodsoon/PathLab-Viewer/tree/b12ae3cc80ab7e5f11c0f8dc2d199554a4d08ff1"
+          "url": "https://github.com/Enksodsoon/PathLab-Viewer/tree/2570b3c2b18d6c6a75eddc7a377265261a937b7a"
         }
       ],
       "licenses": [
@@ -29161,13 +29161,13 @@
           "value": "[]"
         }
       ],
-      "purl": "pkg:github/Enksodsoon/PathLab-Viewer@b12ae3cc80ab7e5f11c0f8dc2d199554a4d08ff1",
+      "purl": "pkg:github/Enksodsoon/PathLab-Viewer@2570b3c2b18d6c6a75eddc7a377265261a937b7a",
       "type": "application",
-      "version": "b12ae3cc80ab7e5f11c0f8dc2d199554a4d08ff1"
+      "version": "2570b3c2b18d6c6a75eddc7a377265261a937b7a"
     },
-    "timestamp": "2026-10-16T02:05:15Z"
+    "timestamp": "2026-12-30T11:28:05Z"
   },
-  "serialNumber": "urn:uuid:b12ae3cc-80ab-4e5f-a1c0-f8dc2d199554",
+  "serialNumber": "urn:uuid:2570b3c2-b18d-4c6a-a5ed-dc7a37726526",
   "specVersion": "1.6",
   "version": 1
 }
