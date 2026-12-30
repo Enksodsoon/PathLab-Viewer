@@ -50,7 +50,7 @@ from .desktop_sync import (
 from .domain import SlideState
 from .evidence_contract import load_trusted_signers, parse_evidence, validate_evidence
 from .evidence_set_contract import validate_evidence_set
-from .identity import is_default_legacy_owner
+from .identity import DEFAULT_ORGANIZATION_ID, is_default_legacy_owner
 from .models import (
     AnalysisRun,
     Annotation,
@@ -682,7 +682,12 @@ def register_desktop_routes(
     def credential_status(
         authenticated: DesktopCredential = Depends(credential),
     ) -> dict[str, Any]:
+        # Keep the public identifier separate from the stored bearer-token verifier.
+        public_id = _hash(f"pathlab.viewer.desktop-credential.public-id:v1:{authenticated.id}")
         return {
+            "organizationId": DEFAULT_ORGANIZATION_ID,
+            "userId": authenticated.user_id,
+            "credentialId": public_id,
             "deviceName": authenticated.device_name,
             "scopes": authenticated.scopes,
             "expiresAt": as_utc(authenticated.expires_at).isoformat(),
