@@ -22384,21 +22384,21 @@
       "version": "1.45.0"
     },
     {
-      "bom-ref": "dependency:pypi:pillow@12.3.0",
+      "bom-ref": "dependency:pypi:pillow@13.0.0",
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://files.pythonhosted.org/packages/25/27/ac8f99618ffd3dde21db0f4d4b1d2ab00c0880595bfd17df103f7f39fd0c/pillow-12.3.0-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl"
+          "url": "https://files.pythonhosted.org/packages/3b/bb/9e30e8ed18c20800ee327a12107d5249ad8dc444867b3adfcc21654e3c71/pillow-13.0.0-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl"
         },
         {
           "type": "vcs",
-          "url": "https://pypi.org/pypi/pillow/12.3.0/json"
+          "url": "https://pypi.org/pypi/pillow/13.0.0/json"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "d9c7f76c0673154f044e9d78c8655fb4213f6ca31a836df48b40fe5d187717b9"
+          "content": "8bf295fe459343bc6093c8e5e0df60bfa189e0fcb775a22e2c2488fdeccc6c0d"
         }
       ],
       "licenses": [
@@ -22410,7 +22410,7 @@
       "properties": [
         {
           "name": "pathlab:id",
-          "value": "pypi:pillow@12.3.0"
+          "value": "pypi:pillow@13.0.0"
         },
         {
           "name": "pathlab:role",
@@ -22429,9 +22429,9 @@
           "value": "[]"
         }
       ],
-      "purl": "pkg:pypi/pillow@12.3.0",
+      "purl": "pkg:pypi/pillow@13.0.0",
       "type": "library",
-      "version": "12.3.0"
+      "version": "13.0.0"
     },
     {
       "bom-ref": "dependency:pypi:prompt-toolkit@3.0.43",
@@ -26689,7 +26689,7 @@
         "dependency:pypi:oci@2.187.1",
         "dependency:pypi:ome-types@0.6.3",
         "dependency:pypi:opentelemetry-api@1.45.0",
-        "dependency:pypi:pillow@12.3.0",
+        "dependency:pypi:pillow@13.0.0",
         "dependency:pypi:prompt-toolkit@3.0.43",
         "dependency:pypi:propcache@0.5.2",
         "dependency:pypi:psycopg-binary@3.3.6",
@@ -26773,7 +26773,7 @@
         "asset:asset:repository-file:apps/web/src/assets/auth-login-light-tablet-landscape-v2.png",
         "asset:asset:repository-file:apps/web/src/assets/auth-login-light-tablet-portrait-v2.png"
       ],
-      "ref": "pathlab:build:b12ae3cc80ab7e5f11c0f8dc2d199554a4d08ff1"
+      "ref": "pathlab:build:a88762c199f36c077de2ffabe6d4b3f9fd073894"
     },
     {
       "dependsOn": [],
@@ -28789,7 +28789,7 @@
     },
     {
       "dependsOn": [],
-      "ref": "dependency:pypi:pillow@12.3.0"
+      "ref": "dependency:pypi:pillow@13.0.0"
     },
     {
       "dependsOn": [],
@@ -29122,15 +29122,15 @@
   ],
   "metadata": {
     "component": {
-      "bom-ref": "pathlab:build:b12ae3cc80ab7e5f11c0f8dc2d199554a4d08ff1",
+      "bom-ref": "pathlab:build:a88762c199f36c077de2ffabe6d4b3f9fd073894",
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://github.com/Enksodsoon/PathLab-Viewer/tree/b12ae3cc80ab7e5f11c0f8dc2d199554a4d08ff1"
+          "url": "https://github.com/Enksodsoon/PathLab-Viewer/tree/a88762c199f36c077de2ffabe6d4b3f9fd073894"
         },
         {
           "type": "vcs",
-          "url": "https://github.com/Enksodsoon/PathLab-Viewer/tree/b12ae3cc80ab7e5f11c0f8dc2d199554a4d08ff1"
+          "url": "https://github.com/Enksodsoon/PathLab-Viewer/tree/a88762c199f36c077de2ffabe6d4b3f9fd073894"
         }
       ],
       "licenses": [
@@ -29161,13 +29161,13 @@
           "value": "[]"
         }
       ],
-      "purl": "pkg:github/Enksodsoon/PathLab-Viewer@b12ae3cc80ab7e5f11c0f8dc2d199554a4d08ff1",
+      "purl": "pkg:github/Enksodsoon/PathLab-Viewer@a88762c199f36c077de2ffabe6d4b3f9fd073894",
       "type": "application",
-      "version": "b12ae3cc80ab7e5f11c0f8dc2d199554a4d08ff1"
+      "version": "a88762c199f36c077de2ffabe6d4b3f9fd073894"
     },
-    "timestamp": "2026-10-16T02:05:15Z"
+    "timestamp": "2026-12-30T11:24:01Z"
   },
-  "serialNumber": "urn:uuid:b12ae3cc-80ab-4e5f-a1c0-f8dc2d199554",
+  "serialNumber": "urn:uuid:a88762c1-99f3-4c07-ade2-ffabe6d4b3f9",
   "specVersion": "1.6",
   "version": 1
 }

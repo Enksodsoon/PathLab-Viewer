@@ -2,27 +2,27 @@
   "artifacts": [
     {
       "path": "THIRD_PARTY_NOTICES.txt",
-      "sha256": "973eefc08ec1f2ab63532d680bd39d4d4e79f302092afe07647eb21dcc257cba",
+      "sha256": "93759d2d0f22eaea16f73bc44ebd14702ea6757fcbb52ac66a7b997057e67e06",
       "sizeBytes": 1465796
     },
     {
       "path": "build.cdx.json",
-      "sha256": "cf09fe910acff7f358da8a4802739db9407118c0a75dc57576c71d17dc51e78c",
+      "sha256": "8abae4fb30ba8a93c9b17e93d049f6e40b3525190ab7b81993c230d134de17d2",
       "sizeBytes": 743973
     },
     {
       "path": "build.spdx.json",
-      "sha256": "202bdeb0fdf887fd8a300b27ae3e7171cb2293da11bb6746f6bd7ae8d173afac",
+      "sha256": "8eee41e85e1ef463a505729216570df8489507b0474c96336b114f9e88cf72e1",
       "sizeBytes": 601056
     },
     {
       "path": "source.cdx.json",
-      "sha256": "f78d2adeabb5ba27d854d82821bb28ba9b96a2eb1112f28b72b5dcee9f9d2cad",
+      "sha256": "e88edb51bda71da256395827bc019e90a38e3971b447333ab847a7cdec1b133e",
       "sizeBytes": 786527
     },
     {
       "path": "source.spdx.json",
-      "sha256": "690485980ed43b9507c639c7725ba9c0c1c8dee4322dcebe674fca51272a5f73",
+      "sha256": "548ad44dfceb436a8279cc4ff4d8903f80339f52db149db2ef2c0788e485412f",
       "sizeBytes": 634706
     }
   ],
@@ -31,7 +31,7 @@
     "assetRecords": 24,
     "buildComponents": 586,
     "currentShippedInputs": 177,
-    "dependencyRecordIdsSha256": "885de49fbe59eaf1ce8cf0d908812c95e346de8676000fe90944ce0104e45789",
+    "dependencyRecordIdsSha256": "146ea18d7c3d62a5c8c6b4b9e740ab10ae0170349defb7cbb793c07f69754b6b",
     "dependencyRecords": 586,
     "sourceComponents": 624,
     "toolchainRecordIdsSha256": "5cce6b78b836238e735be6b1b5ba1ebec4ca04bafa21fed01f7e11d33aa585c1",
@@ -41,7 +41,7 @@
     "cyclonedx": "1.6",
     "spdx": "SPDX-2.3"
   },
-  "generatedAt": "2026-10-16T02:05:15Z",
+  "generatedAt": "2026-12-30T11:24:01Z",
   "generator": "scripts/generate_software_inventories.py",
   "inputs": [
     {
@@ -69,9 +69,9 @@
       "sizeBytes": 134403
     },
     {
-      "gitBlob": "64b062748bf792f6cf4a0f330c824df98c0bf875",
+      "gitBlob": "37cde186e970a08d52fc402f5cde05e1656bf68d",
       "path": "pyproject.toml",
-      "sha256": "4f9dfea671b88ddaaa5d3519fdd2548ccb356e68a21481e54af88aae61abca43",
+      "sha256": "b7eb4d76d1554d6c773d52f651e4fab86be4bec1cd62c0535255457ebfd44e95",
       "sizeBytes": 1945
     },
     {
@@ -81,9 +81,9 @@
       "sizeBytes": 1804
     },
     {
-      "gitBlob": "d1e1274bc49e594cad759aac7372c4059452ac38",
+      "gitBlob": "8c5e992d59a8cf6b3a9899c172aad0ae3503ec68",
       "path": "deploy/backend-requirements.txt",
-      "sha256": "717a3606a786dd360619d28a64abbfc0e81bb1dba56a818fd818f4e1382e1694",
+      "sha256": "607c62a17ce0eed06d19cb45602f9c18281bd913a3618f475ab0739967e5b2c3",
       "sizeBytes": 111420
     },
     {
@@ -117,9 +117,9 @@
       "sizeBytes": 2498
     },
     {
-      "gitBlob": "8f50327890f6dbf232618b530d203cd5c664efe9",
+      "gitBlob": "140521e5d6192f0c7f61981c50aca1fdee718dfa",
       "path": "docs/supply-chain/dependency-inventory.json",
-      "sha256": "7edc9d018e5cd40a031ed2e73f8e96e83acb520c345dff99e5232fa0f9839e38",
+      "sha256": "8fd7bbe32c066c8e1c40aac08394697de4087b4d874c9ed586f848c705926137",
       "sizeBytes": 828490
     },
     {
@@ -195,9 +195,9 @@
       "sizeBytes": 27
     },
     {
-      "gitBlob": "cd944968097f7c6b4d30eee513968aa84b2551c8",
+      "gitBlob": "921f5bd88b8435130dbf2385418780a2a7bf121f",
       "path": "docs/supply-chain/notice-material/archive-notices.json",
-      "sha256": "076cb9fadb1925da33a23251a9df073f2bfbfac5771032beeea771a4d580d7f4",
+      "sha256": "c9615b85af80eb185aae5c8f3cd18cdbe08ab9da5a052f4c0cedb6d2b28f52ba",
       "sizeBytes": 148597
     },
     {
@@ -1549,7 +1549,7 @@
     "RECORDED_UNREVIEWED:pypi:numpy@2.5.3",
     "RECORDED_UNREVIEWED:pypi:ome-types@0.6.3",
     "RECORDED_UNREVIEWED:pypi:opentelemetry-api@1.45.0",
-    "RECORDED_UNREVIEWED:pypi:pillow@12.3.0",
+    "RECORDED_UNREVIEWED:pypi:pillow@13.0.0",
     "RECORDED_UNREVIEWED:pypi:psycopg-binary@3.3.6",
     "RECORDED_UNREVIEWED:pypi:psycopg@3.3.6",
     "RECORDED_UNREVIEWED:pypi:pycparser@3.0",
@@ -1572,6 +1572,6 @@
     "RECORDED_UNREVIEWED:pypi:xsdata@26.2"
   ],
   "schema": "pathlab.software-inventory-manifest/1",
-  "subjectCommit": "b12ae3cc80ab7e5f11c0f8dc2d199554a4d08ff1",
-  "subjectTree": "499d4b332d25e7c3fabedd764d5ea51c94c66425"
+  "subjectCommit": "a88762c199f36c077de2ffabe6d4b3f9fd073894",
+  "subjectTree": "bf6f637e1ba1b3a1dd08b2f03f663ba1aba15752"
 }
